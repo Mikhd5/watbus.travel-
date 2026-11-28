@@ -265,7 +265,7 @@ if ('IntersectionObserver' in window) {
     if (finished) return;
     finished = true;
     if (usePoster) screen.classList.add('poster-only');
-    const minimum = reduced ? 240 : 1550;
+    const minimum = reduced ? 1700 : 1900;
     const delay = Math.max(0, minimum - (performance.now() - started));
     window.setTimeout(() => {
       screen.classList.add('is-leaving');
@@ -294,7 +294,7 @@ if ('IntersectionObserver' in window) {
   }
 
   // Hard deadline: by 2.25 s we move on, even on a failed or very slow video request.
-  const hardDeadline = window.setTimeout(() => finish(!videoReady), reduced ? 420 : 2250);
+  const hardDeadline = window.setTimeout(() => finish(!videoReady), 2350);
 
   if (reduced || saveData || !video) {
     screen.classList.add('poster-only');
