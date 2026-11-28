@@ -18,7 +18,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="./hero-van.webp" fetchpriority="high" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -47,8 +46,7 @@
   <main>
     <!-- 01 / HERO -->
     <section class="hero section-dark" aria-labelledby="heroTitle">
-      <div class="hero-photo" role="img" aria-label="Комфортабельний мікроавтобус Wat.Bus на європейській трасі під час заходу сонця"></div>
-      <video class="hero-video" autoplay muted loop playsinline preload="none" poster="./hero-van.webp" aria-hidden="true"><source src="./watbus-hero-background-final.mp4" type="video/mp4" media="(min-width: 861px)"></video>
+      <video class="hero-video" autoplay muted loop playsinline webkit-playsinline preload="auto" fetchpriority="high" aria-hidden="true"><source src="./watbus-hero-background-final.mp4" type="video/mp4"></video>
       <div class="hero-shade" aria-hidden="true"></div>
       <div class="hero-content container">
         <div class="hero-copy reveal">
