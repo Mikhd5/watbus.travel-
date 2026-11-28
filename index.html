@@ -21,6 +21,7 @@
   <script>document.documentElement.classList.add("js");</script>
   <link rel="preload" as="image" href="./hero-van.webp" fetchpriority="high" />
   <link rel="stylesheet" href="styles.css" />
+  <noscript><style>#sitePreloader{display:none!important}</style></noscript>
 </head>
 <body>
   <div class="site-preloader preloader-cinema" id="sitePreloader" role="status" aria-live="polite" aria-label="Завантаження Wat.Bus">
@@ -55,7 +56,7 @@
   </div>
   
   <script>
-    /* Independent fail-open: never let a broken video or app script block the page. */
+    /* Last-resort fail-open only. The normal preloader lifecycle is owned by app.js. */
     (() => {
       const screen = document.getElementById('sitePreloader');
       if (!screen) return;
@@ -64,11 +65,8 @@
         document.querySelectorAll('.reveal').forEach(element => element.classList.add('visible'));
         screen.classList.add('is-leaving');
         screen.setAttribute('aria-hidden', 'true');
-        window.setTimeout(() => {
-          screen.remove();
-          document.documentElement.classList.remove('js');
-        }, 920);
-      }, 3600);
+        window.setTimeout(() => screen.remove(), 900);
+      }, 6500);
     })();
   </script>
   <div class="progress-line" aria-hidden="true"><span id="pageProgress"></span></div>
