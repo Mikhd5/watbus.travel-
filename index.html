@@ -18,9 +18,59 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add("js");</script>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <div class="site-preloader" id="sitePreloader" role="status" aria-live="polite" aria-label="Завантаження Wat.Bus">
+    <div class="preloader-grid" aria-hidden="true"></div>
+    <div class="preloader-aura preloader-aura-one" aria-hidden="true"></div>
+    <div class="preloader-aura preloader-aura-two" aria-hidden="true"></div>
+    <div class="preloader-content">
+      <div class="preloader-kicker"><span class="preloader-kicker-line"></span> WAT.BUS <span class="preloader-kicker-dot"></span> TRAVEL SYSTEM</div>
+      <div class="preloader-scene">
+        <svg class="preloader-route" viewBox="0 0 900 360" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="preloaderRoad" x1="80" y1="70" x2="820" y2="300" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#D7A632" stop-opacity=".12"/>
+              <stop offset=".48" stop-color="#F4C957" stop-opacity=".85"/>
+              <stop offset="1" stop-color="#D7A632" stop-opacity=".16"/>
+            </linearGradient>
+            <filter id="preloaderGlow" x="-40%" y="-80%" width="180%" height="260%">
+              <feGaussianBlur stdDeviation="5" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <path class="preloader-road-bed" d="M75 180 C155 55 315 55 450 180 C585 305 745 305 825 180 C745 55 585 55 450 180 C315 305 155 305 75 180"/>
+          <path class="preloader-road-edge" d="M75 180 C155 55 315 55 450 180 C585 305 745 305 825 180 C745 55 585 55 450 180 C315 305 155 305 75 180"/>
+          <path class="preloader-route-line" id="preloaderRoutePath" pathLength="1" d="M75 180 C155 55 315 55 450 180 C585 305 745 305 825 180 C745 55 585 55 450 180 C315 305 155 305 75 180"/>
+          <path class="preloader-route-echo" pathLength="1" d="M75 180 C155 55 315 55 450 180 C585 305 745 305 825 180 C745 55 585 55 450 180 C315 305 155 305 75 180"/>
+          <circle class="preloader-route-node" cx="75" cy="180" r="5"/>
+          <circle class="preloader-route-node preloader-route-node-end" cx="825" cy="180" r="5"/>
+          <g class="preloader-van" filter="url(#preloaderGlow)">
+            <rect x="-15" y="-8" width="25" height="14" rx="3" fill="#F2BD42"/>
+            <path d="M10 -5H16L21 1V6H10Z" fill="#FFE39A"/>
+            <rect x="12" y="-3.5" width="5" height="5" rx="1" fill="#173047"/>
+            <circle cx="-8" cy="7" r="3.2" fill="#F7F7F2"/><circle cx="14" cy="7" r="3.2" fill="#F7F7F2"/>
+            <animateMotion dur="3.8s" repeatCount="indefinite" rotate="auto"><mpath href="#preloaderRoutePath"/></animateMotion>
+          </g>
+        </svg>
+        <div class="preloader-logo-frame">
+          <div class="preloader-logo-halo" aria-hidden="true"></div>
+          <img class="preloader-logo" src="./Сучасний%20логотип%20Wat.Bus%20із%20золотим%20акцентом.png" alt="Wat.Bus" fetchpriority="high" decoding="async">
+        </div>
+      </div>
+      <div class="preloader-copy">
+        <span class="preloader-eyebrow">ВАША ДОРОГА — НАША ТУРБОТА</span>
+        <span class="preloader-message" id="preloaderMessage">Прокладаємо маршрут</span>
+      </div>
+      <div class="preloader-progress" aria-hidden="true"><span></span></div>
+      <div class="preloader-countries" aria-hidden="true">
+        <span><i>UA</i> УКРАЇНА</span><b></b><span><i>PL</i> ПОЛЬЩА</span><b></b><span><i>DE</i> НІМЕЧЧИНА</span>
+      </div>
+    </div>
+    <div class="preloader-index" aria-hidden="true">W / B <span>—</span> 01</div>
+  </div>
   <div class="progress-line" aria-hidden="true"><span id="pageProgress"></span></div>
   <header class="site-header" id="top">
     <div class="nav-wrap container">
