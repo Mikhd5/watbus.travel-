@@ -23,20 +23,66 @@ menuToggle.addEventListener('click', () => {
 });
 navBackdrop.addEventListener('click', closeMenu);
 $$('#mainNav a').forEach(link => link.addEventListener('click', closeMenu));
+let scrollFrame = 0;
 window.addEventListener('scroll', () => {
-  header.classList.toggle('scrolled', window.scrollY > 28);
-  const max = document.documentElement.scrollHeight - window.innerHeight;
-  $('#pageProgress').style.width = `${max > 0 ? (window.scrollY / max) * 100 : 0}%`;
+  if (scrollFrame) return;
+  scrollFrame = requestAnimationFrame(() => {
+    scrollFrame = 0;
+    header.classList.toggle('scrolled', window.scrollY > 28);
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    $('#pageProgress').style.width = `${max > 0 ? (window.scrollY / max) * 100 : 0}%`;
+  });
 }, {passive:true});
 $('#year').textContent = new Date().getFullYear();
 
-// Scroll reveal animations.
-const revealObserver = new IntersectionObserver((entries, observer) => {
-  entries.forEach(entry => {
-    if(entry.isIntersecting){ entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+// Scroll reveals: avoid hidden content when motion is reduced or observers are unavailable.
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (reduceMotion || !('IntersectionObserver' in window)) {
+  $('.reveal').forEach(el => el.classList.add('visible'));
+} else {
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){ entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+    });
+  }, {threshold:.1, rootMargin:'0px 0px -48px 0px'});
+  $('.reveal').forEach(el => revealObserver.observe(el));
+}
+
+// Start the cinematic hero only when it is visible and the device allows motion/data use.
+const hero = $('.hero');
+const heroVideo = $('.hero-video');
+const saveData = Boolean(navigator.connection && navigator.connection.saveData);
+let heroInView = true;
+if (hero && heroVideo) {
+  const useStaticHero = () => {
+    hero.classList.add('video-static');
+    heroVideo.pause();
+    heroVideo.classList.remove('is-playing');
+  };
+  const startHeroVideo = () => {
+    if (reduceMotion || saveData || document.hidden || !heroInView) return;
+    heroVideo.play().then(() => {
+      hero.classList.remove('video-static');
+      heroVideo.classList.add('is-playing');
+    }).catch(useStaticHero);
+  };
+  if (reduceMotion || saveData) {
+    useStaticHero();
+  } else if ('IntersectionObserver' in window) {
+    const heroObserver = new IntersectionObserver(entries => {
+      heroInView = entries.some(entry => entry.isIntersecting);
+      if (heroInView) startHeroVideo();
+      else heroVideo.pause();
+    }, {threshold:.12});
+    heroObserver.observe(hero);
+  } else {
+    startHeroVideo();
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) heroVideo.pause();
+    else if (heroInView) startHeroVideo();
   });
-}, {threshold:.12, rootMargin:'0px 0px -35px 0px'});
-$$('.reveal').forEach(el => revealObserver.observe(el));
+}
 
 // Route detail tabs — text is grounded in the supplied Wat.Bus materials.
 const routeData = {
@@ -148,12 +194,14 @@ wireForm('jobForm','job');
 // Give nav the active section as the user scrolls.
 const sections = $$('main section[id], main section[aria-labelledby]');
 const navLinks = $$('#mainNav a');
-const sectionObserver = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if(entry.isIntersecting){
-      const id = entry.target.id;
-      navLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === `#${id}`));
-    }
-  });
-}, {rootMargin:'-35% 0px -55% 0px'});
-sections.forEach(section => { if(section.id) sectionObserver.observe(section); });
+if ('IntersectionObserver' in window) {
+  const sectionObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        const id = entry.target.id;
+        navLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === `#${id}`));
+      }
+    });
+  }, {rootMargin:'-35% 0px -55% 0px'});
+  sections.forEach(section => { if(section.id) sectionObserver.observe(section); });
+}
