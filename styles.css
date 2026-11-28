@@ -451,3 +451,8 @@ body{overflow-x:clip}
 @media(prefers-reduced-motion:reduce){
   .hero-photo{animation:none;transform:none}
 }
+
+
+/* Desktop-only Wat.Bus hero video. Keep the existing still image on tablets and phones. */
+@media(max-width:860px){.hero-video{display:none!important}}
+@media(min-width:861px){.hero-video{display:block;object-fit:cover;object-position:58% 48%;opacity:1;transform:none}}
