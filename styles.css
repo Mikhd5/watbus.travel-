@@ -769,3 +769,15 @@ img,video{max-width:100%}
  .preloader-cinema-light,.preloader-cinema-letterbox,.preloader-route-track i,.preloader-cinema-live,.preloader-cinema-progress span{animation:none}
  .site-preloader.preloader-cinema.is-leaving{animation-duration:.2s}
 }
+
+
+/* Final stacking correction: keep the real road footage above its poster and below the cinematic overlays. */
+.preloader-cinema-video{z-index:0}
+.preloader-cinema:not(.poster-only)::before{z-index:-1}
+.preloader-cinema.poster-only::before{z-index:0;opacity:.92;filter:brightness(.46) saturate(.88)}
+.preloader-cinema-overlay{z-index:1}
+.preloader-cinema-grain{z-index:2}
+.preloader-cinema-main{z-index:3}
+.preloader-cinema-light{z-index:4}
+.preloader-cinema-header,.preloader-cinema-footer{z-index:5}
+.preloader-cinema-letterbox{z-index:10}
