@@ -562,3 +562,113 @@ img,video{max-width:100%}
  .hero-video{display:none!important}
  .hero.video-static{background-image:linear-gradient(90deg,rgba(6,19,33,.82),rgba(6,19,33,.22)),url('./hero-van.webp')}
 }
+
+
+/* WAT.BUS — cinematic motion pass */
+.hero{--spot-x:68%;--spot-y:42%}
+.hero::after{
+ content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.82;
+ background:radial-gradient(520px circle at var(--spot-x) var(--spot-y),rgba(242,189,66,.16),transparent 68%);
+ mix-blend-mode:screen
+}
+.hero-video.is-playing{animation:heroVideoPush 24s ease-in-out infinite alternate}
+.hero-copy.reveal{transform:translate3d(-34px,20px,0);filter:blur(7px)}
+.hero-copy.reveal.visible{transform:translate3d(0,0,0);filter:blur(0)}
+.hero-copy.reveal.visible .eyebrow{animation:heroElementIn .75s .05s both}
+.hero-copy.reveal.visible h1{animation:heroElementIn .95s .16s both}
+.hero-copy.reveal.visible .hero-lead{animation:heroElementIn .8s .32s both}
+.hero-copy.reveal.visible .hero-point{animation:heroElementIn .7s both}
+.hero-copy.reveal.visible .hero-point:nth-child(1){animation-delay:.42s}
+.hero-copy.reveal.visible .hero-point:nth-child(2){animation-delay:.54s}
+.hero-copy.reveal.visible .hero-point:nth-child(3){animation-delay:.66s}
+.hero-copy.reveal.visible .hero-actions{animation:heroElementIn .8s .78s both}
+.hero h1 em{
+ background:linear-gradient(100deg,#f2bd42 5%,#fff0bd 35%,#f2bd42 62%,#ffdb7c 85%);
+ background-size:220% auto;background-position:0 50%;-webkit-background-clip:text;background-clip:text;color:transparent;
+ animation:goldTextFlow 7s linear 1.1s infinite
+}
+.hero-vehicle-label{animation:labelFloat 5.5s ease-in-out infinite}
+.pulse-dot{animation:dotPulse 2.4s ease-out infinite}
+.hero-bottom-note .mini-line{animation:lineBreath 2.6s ease-in-out infinite}
+.scroll-cue>span{animation:scrollNudge 1.8s ease-in-out infinite}
+.btn-gold{background-size:200% 200%;animation:goldButtonFlow 6s ease-in-out infinite}
+.service-card.reveal{opacity:0;transform:translateY(42px) scale(.965);filter:blur(6px)}
+.service-card.reveal.visible{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+.service-card.reveal.visible:nth-child(1){transition-delay:.04s}
+.service-card.reveal.visible:nth-child(2){transition-delay:.18s}
+.service-card.reveal.visible:nth-child(3){transition-delay:.32s}
+.service-card-content{z-index:1}
+.service-card::before{
+ content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;
+ background:radial-gradient(360px circle at var(--shine-x,50%) var(--shine-y,50%),rgba(255,226,154,.22),transparent 62%);
+ transition:opacity .35s ease
+}
+.service-card::after{
+ content:"";position:absolute;top:-65%;bottom:-65%;left:-80%;width:42%;z-index:0;pointer-events:none;
+ background:linear-gradient(90deg,transparent,rgba(255,255,255,.14),transparent);transform:rotate(18deg) translateX(0)
+}
+.service-card.reveal.visible::after{animation:cardLightSweep 1.15s .35s ease-out both}
+.service-card:is(:hover,.is-tilting)::before{opacity:1}
+.service-card.is-tilting{transform:perspective(1000px) rotateX(var(--tilt-y,0deg)) rotateY(var(--tilt-x,0deg)) translateY(-8px);transition:transform .16s ease-out}
+.service-card .service-image{transition:transform 1s cubic-bezier(.2,.7,.2,1),filter .6s}
+.service-card:is(:hover,.is-tilting) .service-image{transform:scale(1.1);filter:saturate(1.12)}
+.service-card.visible .service-symbol{animation:symbolPop .75s .35s cubic-bezier(.2,.9,.2,1.3) both}
+.service-card.visible .service-number{animation:heroElementIn .55s .18s both}
+.service-card.visible h3{animation:heroElementIn .65s .42s both}
+.service-card.visible p{animation:heroElementIn .65s .55s both}
+.service-card.visible .text-link{animation:heroElementIn .65s .68s both}
+.route-map-panel,.route-detail{transition:transform .5s cubic-bezier(.2,.7,.2,1),border-color .4s,box-shadow .4s}
+.route-map-panel.visible{animation:panelLiftIn .9s .08s both}
+.route-detail{position:relative;overflow:hidden}
+.route-detail::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(120deg,rgba(255,255,255,.07),transparent 38%,rgba(242,189,66,.045));opacity:.65}
+.route-detail:hover{transform:translateY(-5px);box-shadow:0 22px 55px rgba(0,0,0,.18)}
+.route-map-art .route-corridors path{stroke-dasharray:9 12;animation:routeFlow 2.8s linear infinite}
+.route-map-art .route-direction-arrows path{animation:arrowGlow 2.2s ease-in-out infinite alternate}
+.route-tab.active .route-arrow{animation:arrowNudge 1.8s ease-in-out infinite}
+.route-tag{animation:tagGlow 3s ease-in-out infinite}
+.progress-line span{box-shadow:0 0 14px #ffce58,0 0 28px rgba(255,206,88,.42)}
+.main-nav a.active:after{animation:navUnderline .35s cubic-bezier(.2,.7,.2,1) both}
+@keyframes heroElementIn{from{opacity:0;transform:translate3d(0,22px,0);filter:blur(5px)}to{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}}
+@keyframes heroVideoPush{from{transform:scale(1.045) translate3d(0,0,0)}to{transform:scale(1.12) translate3d(-.7%,.2%,0)}}
+@keyframes goldTextFlow{to{background-position:220% 50%}}
+@keyframes goldButtonFlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes labelFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes dotPulse{0%{box-shadow:0 0 0 0 rgba(140,224,160,.45)}70%{box-shadow:0 0 0 9px rgba(140,224,160,0)}100%{box-shadow:0 0 0 0 rgba(140,224,160,0)}}
+@keyframes lineBreath{0%,100%{opacity:.6;transform:scaleX(.8);transform-origin:left}50%{opacity:1;transform:scaleX(1.2);transform-origin:left}}
+@keyframes scrollNudge{0%,100%{transform:translateY(0);opacity:.75}50%{transform:translateY(7px);opacity:1}}
+@keyframes cardLightSweep{0%{left:-80%;opacity:0}15%{opacity:1}100%{left:150%;opacity:0}}
+@keyframes symbolPop{0%{opacity:0;transform:translateY(16px) scale(.72) rotate(-8deg)}70%{opacity:1;transform:translateY(-3px) scale(1.12) rotate(3deg)}100%{opacity:1;transform:translateY(0) scale(1) rotate(0)}}
+@keyframes panelLiftIn{from{opacity:0;transform:translateY(28px) scale(.985);filter:blur(5px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes routeFlow{to{stroke-dashoffset:-42}}
+@keyframes arrowGlow{from{filter:drop-shadow(0 0 1px rgba(255,211,107,.25))}to{filter:drop-shadow(0 0 9px rgba(255,211,107,.8))}}
+@keyframes arrowNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}
+@keyframes tagGlow{0%,100%{box-shadow:0 0 0 rgba(242,189,66,0)}50%{box-shadow:0 0 18px rgba(242,189,66,.14)}}
+@keyframes navUnderline{from{transform:scaleX(.35);transform-origin:left}to{transform:scaleX(1);transform-origin:left}}
+@media(hover:hover) and (pointer:fine){
+ .service-card{will-change:transform}
+ .route-tab:hover{box-shadow:0 10px 26px rgba(242,189,66,.12)}
+ .btn-gold:hover{filter:brightness(1.06);box-shadow:0 14px 35px rgba(242,189,66,.3)}
+}
+@media(max-width:860px){
+ .hero::after{opacity:.42}
+ .hero-copy.reveal{transform:translate3d(0,24px,0);filter:blur(5px)}
+ .hero-video.is-playing{animation-duration:30s}
+ .service-card::after{display:none}
+}
+@media(max-width:580px){
+ .hero::after{display:none}
+ .hero-vehicle-label{animation:none}
+ .hero h1 em{animation-duration:10s}
+ .route-map-art .route-corridors path{animation-duration:3.8s}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero::after,.hero-video.is-playing,.hero-copy.reveal.visible .eyebrow,.hero-copy.reveal.visible h1,
+ .hero-copy.reveal.visible .hero-lead,.hero-copy.reveal.visible .hero-point,.hero-copy.reveal.visible .hero-actions,
+ .hero h1 em,.hero-vehicle-label,.pulse-dot,.hero-bottom-note .mini-line,.scroll-cue>span,.btn-gold,
+ .service-card.reveal.visible,.service-card.reveal.visible::after,.service-card.visible .service-symbol,
+ .service-card.visible .service-number,.service-card.visible h3,.service-card.visible p,.service-card.visible .text-link,
+ .route-map-panel.visible,.route-map-art .route-corridors path,.route-map-art .route-direction-arrows path,
+ .route-tab.active .route-arrow,.route-tag,.main-nav a.active:after{animation:none!important}
+ .service-card,.service-card.is-tilting{transform:none!important;filter:none!important}
+ .service-card::before{display:none}
+}
