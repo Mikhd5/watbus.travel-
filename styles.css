@@ -1135,3 +1135,10 @@ body.menu-open {
     display: none !important;
   }
 }
+
+
+/* Explicit Wat.Bus video preference: keep the agreed MP4 backgrounds visible on iPhone too. */
+@media (prefers-reduced-motion: reduce) {
+  .hero .hero-video { display: block !important; }
+  .site-preloader.preloader-cinema .preloader-cinema-video { display: block !important; }
+}
