@@ -1004,3 +1004,69 @@ img,video{max-width:100%}
 body.menu-open {
   overflow: hidden;
 }
+
+
+/* Stability fixes: keep the approved design; only remove mobile visual failures. */
+
+/* The intro poster stays visible while iOS Safari buffers the video.
+   Once the video is ready it fades over the same poster, without a black frame. */
+.site-preloader.preloader-cinema:not(.poster-only)::before {
+  content: "";
+  display: block;
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  background: url("./hero-van.webp") center 54% / cover no-repeat;
+  opacity: .72;
+  filter: brightness(.52) saturate(.9);
+}
+.site-preloader.preloader-cinema.poster-only::before {
+  content: "";
+  display: block;
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  background: url("./hero-van.webp") center 54% / cover no-repeat;
+  opacity: 1;
+  filter: brightness(.52) saturate(.9);
+}
+.site-preloader.preloader-cinema .preloader-cinema-video {
+  z-index: 1;
+}
+.site-preloader.preloader-cinema .preloader-cinema-overlay {
+  z-index: 2;
+}
+.site-preloader.preloader-cinema .preloader-cinema-grain {
+  z-index: 3;
+}
+.site-preloader.preloader-cinema .preloader-cinema-main {
+  z-index: 4;
+}
+.site-preloader.preloader-cinema .preloader-cinema-light {
+  z-index: 5;
+}
+.site-preloader.preloader-cinema .preloader-cinema-header,
+.site-preloader.preloader-cinema .preloader-cinema-footer {
+  z-index: 6;
+}
+.site-preloader.preloader-cinema .preloader-cinema-letterbox {
+  z-index: 10;
+}
+
+/* iOS compact layout: visible hero content must not retain its entrance blur. */
+@media (max-width: 860px) {
+  .hero-copy.reveal.visible {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+  .hero-copy.reveal.visible .hero-actions {
+    animation: heroActionsClearIn .8s .78s both;
+  }
+}
+@keyframes heroActionsClearIn {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
