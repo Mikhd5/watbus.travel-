@@ -353,3 +353,17 @@ body{overflow-x:clip}
  .parcel-image-caption small{font-size:10px}
  .parcel-image-mark{right:17px;top:17px;width:36px;height:36px;font-size:18px}
 }
+
+
+/* Replace oversized decorative rings with a subtle Wat.Bus route motif. */
+.routes{background-image:linear-gradient(135deg,rgba(7,21,34,.97),rgba(12,34,53,.96) 55%,rgba(7,21,34,.98)),url("data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" fill="none"%3E%3Cpath d="M-30 310C85 260 110 145 230 175S360 330 470 235 580 110 690 75" stroke="%23f2bd42" stroke-opacity=".22" stroke-width="2" stroke-dasharray="5 10"/%3E%3Cpath d="M-20 345C105 295 140 190 248 215S385 365 495 270 600 145 680 112" stroke="%23b9d2df" stroke-opacity=".10" stroke-width="1.5"/%3E%3Cpath d="M120 20V400M300 0V420M500 0V420M0 110H640M0 300H640" stroke="%23fff" stroke-opacity=".035" stroke-width="1"/%3E%3Cpath d="M230 175l-9-17m9 17 17-3M470 235l-15-2m15 2-3-15" stroke="%23f2bd42" stroke-opacity=".42" stroke-width="2" stroke-linecap="round"/%3E%3C/svg%3E");background-size:cover, min(760px,85vw) auto;background-position:center,right 4% center;background-repeat:no-repeat}
+.routes:before{content:none}
+.routes-glow{opacity:.45}
+.booking:before{content:"";right:-70px;top:10%;width:min(620px,72vw);height:380px;border:0;border-radius:0;box-shadow:none;background-image:url("data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" fill="none"%3E%3Cpath d="M-30 310C85 260 110 145 230 175S360 330 470 235 580 110 690 75" stroke="%23f2bd42" stroke-opacity=".22" stroke-width="2" stroke-dasharray="5 10"/%3E%3Cpath d="M-20 345C105 295 140 190 248 215S385 365 495 270 600 145 680 112" stroke="%23b9d2df" stroke-opacity=".10" stroke-width="1.5"/%3E%3Cpath d="M120 20V400M300 0V420M500 0V420M0 110H640M0 300H640" stroke="%23fff" stroke-opacity=".035" stroke-width="1"/%3E%3Cpath d="M230 175l-9-17m9 17 17-3M470 235l-15-2m15 2-3-15" stroke="%23f2bd42" stroke-opacity=".42" stroke-width="2" stroke-linecap="round"/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:center;background-size:contain;opacity:.72;pointer-events:none}
+.value-large:after{content:"";width:62%;height:70%;right:-3%;top:5%;border:0;border-radius:0;box-shadow:none;background-image:url("data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" fill="none"%3E%3Cpath d="M-30 310C85 260 110 145 230 175S360 330 470 235 580 110 690 75" stroke="%23f2bd42" stroke-opacity=".22" stroke-width="2" stroke-dasharray="5 10"/%3E%3Cpath d="M-20 345C105 295 140 190 248 215S385 365 495 270 600 145 680 112" stroke="%23b9d2df" stroke-opacity=".10" stroke-width="1.5"/%3E%3Cpath d="M120 20V400M300 0V420M500 0V420M0 110H640M0 300H640" stroke="%23fff" stroke-opacity=".035" stroke-width="1"/%3E%3Cpath d="M230 175l-9-17m9 17 17-3M470 235l-15-2m15 2-3-15" stroke="%23f2bd42" stroke-opacity=".42" stroke-width="2" stroke-linecap="round"/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:center;background-size:contain;opacity:.85;pointer-events:none}
+.value-mark{color:rgba(242,189,66,.12)}
+@media(max-width:580px){
+ .booking:before{right:-90px;top:7%;width:95vw;height:260px;opacity:.48}
+ .value-large:after{width:72%;height:55%;right:-8%;top:4%;opacity:.58}
+ .routes{background-position:center,right 2% top 12%;background-size:cover,100% auto}
+}
