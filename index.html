@@ -114,14 +114,94 @@
         <div class="route-layout">
           <div class="route-map-panel reveal">
             <div class="map-topline"><span>НАПРЯМКИ WAT.BUS</span><span class="live-indicator"><i></i> СХЕМА МАРШРУТІВ</span></div>
-            <svg class="route-map" viewBox="0 0 720 430" role="img" aria-label="Схематична карта напрямків між Україною та Польщею">
-              <defs><linearGradient id="mapStroke" x1="0" x2="1"><stop stop-color="#e6b23d"/><stop offset="1" stop-color="#ffe19a"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-              <path d="M86 147 122 104 178 92 205 64 281 77 327 110 385 94 438 123 479 112 525 156 601 168 628 211 600 260 558 282 526 328 466 340 421 314 370 336 325 302 279 311 237 275 193 281 156 244 111 231 93 191Z" fill="rgba(17,43,63,.82)" stroke="rgba(208,224,235,.3)" stroke-width="2"/>
-              <path d="M120 171 C230 118 265 155 323 196 S434 253 522 193" fill="none" stroke="url(#mapStroke)" stroke-width="3" stroke-dasharray="7 10" filter="url(#glow)"/>
-              <path d="M150 224 C255 262 314 259 384 211 S488 184 565 236" fill="none" stroke="url(#mapStroke)" stroke-width="2" stroke-dasharray="5 10" opacity=".8"/>
-              <g fill="#f2c253" stroke="#fff1c5" stroke-width="2" filter="url(#glow)"><circle cx="120" cy="171" r="7"/><circle cx="205" cy="147" r="6"/><circle cx="323" cy="196" r="7"/><circle cx="421" cy="250" r="6"/><circle cx="522" cy="193" r="7"/><circle cx="565" cy="236" r="6"/></g>
-              <g fill="#f7f8fa" font-family="Manrope, sans-serif" font-size="15" font-weight="700"><text x="100" y="138">Польща</text><text x="474" y="294">Україна</text></g>
-              <g fill="#f0bf4c"><circle cx="565" cy="236" r="13" opacity=".15"/><path d="M565 218c-10 0-18 8-18 18 0 14 18 31 18 31s18-17 18-31c0-10-8-18-18-18zm0 25a7 7 0 1 1 0-14 7 7 0 0 1 0 14z"/></g>
+            <svg class="route-map" viewBox="0 0 760 430" role="img" aria-label="Схематична мережа напрямків із Волині та Рівненщини до міст Польщі">
+              <defs>
+                <linearGradient id="routeLine" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#f8d77d"/>
+                  <stop offset="1" stop-color="#e7aa2e"/>
+                </linearGradient>
+                <linearGradient id="countryFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#17364d"/>
+                  <stop offset="1" stop-color="#102b40"/>
+                </linearGradient>
+                <filter id="routeGlow" x="-80%" y="-80%" width="260%" height="260%">
+                  <feGaussianBlur stdDeviation="5" result="blur"/>
+                  <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+                <pattern id="mapGrid" width="34" height="34" patternUnits="userSpaceOnUse">
+                  <path d="M34 0H0V34" fill="none" stroke="#b8ccda" stroke-opacity=".045" stroke-width="1"/>
+                </pattern>
+              </defs>
+
+              <rect x="5" y="5" width="750" height="420" rx="22" fill="url(#mapGrid)"/>
+              <g fill="none" stroke="#91a8b8" stroke-opacity=".1" stroke-width="1">
+                <path d="M36 92H724M36 215H724M36 338H724"/>
+                <path d="M160 28V402M380 28V402M600 28V402"/>
+              </g>
+
+              <!-- Poland: simplified silhouette for orientation, not navigation -->
+              <path d="M95 111L116 82L145 83L161 60L196 69L225 61L248 80L279 74L303 94L317 121L304 145L320 169L307 196L318 220L294 247L281 274L251 281L231 306L202 297L181 315L151 294L129 279L118 250L96 233L105 207L88 183L101 157L86 137Z"
+                fill="url(#countryFill)" stroke="#91a9ba" stroke-opacity=".52" stroke-width="2"/>
+              <path d="M95 111L116 82L145 83L161 60L196 69L225 61L248 80L279 74L303 94L317 121L304 145L320 169L307 196L318 220L294 247L281 274L251 281L231 306L202 297L181 315L151 294L129 279L118 250L96 233L105 207L88 183L101 157L86 137Z"
+                fill="none" stroke="#d4e0e9" stroke-opacity=".12" stroke-width="7"/>
+
+              <!-- Western Ukraine, shown as a regional focus rather than a fabricated full national border -->
+              <path d="M434 108L468 83L507 91L532 73L571 88L604 79L641 100L681 110L711 139L699 165L718 191L703 216L716 240L693 265L674 293L643 300L618 327L582 319L556 337L524 321L498 333L466 312L442 287L422 258L429 231L410 205L423 179L409 149Z"
+                fill="url(#countryFill)" stroke="#91a9ba" stroke-opacity=".52" stroke-width="2"/>
+              <path d="M434 108L468 83L507 91L532 73L571 88L604 79L641 100L681 110L711 139L699 165L718 191L703 216L716 240L693 265L674 293L643 300L618 327L582 319L556 337L524 321L498 333L466 312L442 287L422 258L429 231L410 205L423 179L409 149Z"
+                fill="none" stroke="#d4e0e9" stroke-opacity=".12" stroke-width="7"/>
+
+              <g font-family="Manrope, sans-serif" font-size="15" font-weight="800" letter-spacing="2.2">
+                <text x="112" y="118" fill="#f4f7fa" fill-opacity=".92">🇵🇱  ПОЛЬЩА</text>
+                <text x="492" y="126" fill="#f4f7fa" fill-opacity=".92">🇺🇦  УКРАЇНА</text>
+              </g>
+              <g font-family="Manrope, sans-serif" font-size="11" fill="#a9bdcb" letter-spacing="1">
+                <text x="111" y="135">МІСТА ПРИБУТТЯ</text>
+                <text x="472" y="143">ВОЛИНЬ · РІВНЕНЩИНА</text>
+              </g>
+
+              <!-- Route corridors converge on the western Ukrainian region and branch to Polish cities -->
+              <g fill="none" stroke="url(#routeLine)" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 10" opacity=".96">
+                <path d="M468 230C422 216 390 188 349 177S276 148 220 156S153 167 128 184"/>
+                <path d="M468 230C418 244 393 257 346 252S273 236 231 237S174 224 145 217"/>
+                <path d="M468 230C418 210 397 175 365 148S286 116 248 123S178 151 139 155" opacity=".72"/>
+              </g>
+              <g fill="none" stroke="#f1c45a" stroke-opacity=".13" stroke-width="11" filter="url(#routeGlow)">
+                <path d="M468 230C422 216 390 188 349 177S276 148 220 156S153 167 128 184"/>
+                <path d="M468 230C418 244 393 257 346 252S273 236 231 237S174 224 145 217"/>
+              </g>
+
+              <!-- Polish destination nodes -->
+              <g fill="#f4c65a" stroke="#fff0bd" stroke-width="2" filter="url(#routeGlow)">
+                <circle cx="128" cy="184" r="6"/><circle cx="145" cy="217" r="5"/>
+                <circle cx="220" cy="156" r="6"/><circle cx="231" cy="237" r="5"/>
+                <circle cx="286" cy="190" r="6"/><circle cx="318" cy="147" r="5"/>
+              </g>
+              <g fill="#edf3f7" font-family="Manrope, sans-serif" font-size="12" font-weight="600">
+                <text x="96" y="172">Щецин</text>
+                <text x="108" y="241">Слубіце</text>
+                <text x="190" y="142">Познань</text>
+                <text x="235" y="257">Лодзь</text>
+                <text x="287" y="208">Варшава</text>
+                <text x="317" y="132">Бидгощ</text>
+              </g>
+
+              <!-- Departure region and two reference cities -->
+              <g fill="#f4c65a" stroke="#fff0bd" stroke-width="2" filter="url(#routeGlow)">
+                <circle cx="468" cy="230" r="9"/><circle cx="525" cy="194" r="5"/><circle cx="548" cy="256" r="5"/>
+              </g>
+              <g fill="#edf3f7" font-family="Manrope, sans-serif" font-size="12" font-weight="600">
+                <text x="487" y="218">Луцьк</text>
+                <text x="556" y="260">Рівне</text>
+              </g>
+              <circle cx="468" cy="230" r="20" fill="#f2bd42" fill-opacity=".13"/>
+              <circle cx="468" cy="230" r="13" fill="#f2bd42" fill-opacity=".16"/>
+              <circle cx="468" cy="230" r="6" fill="#f6d77f" stroke="#fff2c7" stroke-width="2" filter="url(#routeGlow)"/>
+
+              <g font-family="Manrope, sans-serif" fill="#91a6b6" font-size="10" letter-spacing="1.3">
+                <text x="356" y="296" text-anchor="middle">НАПРЯМОК РУХУ</text>
+              </g>
+              <path d="M356 276l-7 9 7 9 7-9z" fill="#f1bd45"/>
             </svg>
             <div class="map-legend"><span><i class="legend-dot gold"></i> Міста маршруту</span><span><i class="legend-dot pale"></i> Напрямок руху</span></div>
             <p class="map-disclaimer">Схематична ілюстрація, не навігаційна карта.</p>
