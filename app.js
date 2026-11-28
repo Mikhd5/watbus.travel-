@@ -6,12 +6,14 @@ const header = $('.site-header');
 const menuToggle = $('#menuToggle');
 const mainNav = $('#mainNav');
 const navBackdrop = $('#navBackdrop');
-function closeMenu(){
+function closeMenu({restoreFocus = false} = {}){
+  const wasOpen = mainNav.classList.contains('open');
   menuToggle.classList.remove('open');
   menuToggle.setAttribute('aria-expanded','false');
   mainNav.classList.remove('open');
   navBackdrop.classList.remove('show');
   document.body.classList.remove('menu-open');
+  if (restoreFocus && wasOpen) menuToggle.focus();
 }
 menuToggle.addEventListener('click', () => {
   const open = !mainNav.classList.contains('open');
@@ -21,8 +23,13 @@ menuToggle.addEventListener('click', () => {
   navBackdrop.classList.toggle('show', open);
   document.body.classList.toggle('menu-open', open);
 });
-navBackdrop.addEventListener('click', closeMenu);
-$$('#mainNav a').forEach(link => link.addEventListener('click', closeMenu));
+navBackdrop.addEventListener('click', () => closeMenu());
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && mainNav.classList.contains('open')) {
+    closeMenu({restoreFocus:true});
+  }
+});
+$('#mainNav a').forEach(link => link.addEventListener('click', () => closeMenu()));
 let scrollFrame = 0;
 window.addEventListener('scroll', () => {
   if (scrollFrame) return;
@@ -163,9 +170,11 @@ function setBookingRoute(key){
 }
 $$('.form-route').forEach(btn => btn.addEventListener('click', () => setBookingRoute(btn.dataset.bookRoute)));
 const dateInput = $('#travelDate');
-const today = new Date();
-const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0,10);
-dateInput.min = localToday;
+if (dateInput) {
+  const today = new Date();
+  const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0,10);
+  dateInput.min = localToday;
+}
 
 // Form submission: open WhatsApp with the completed request addressed to Wat.Bus.
 const WHATSAPP_NUMBER = '380661176362';
@@ -211,8 +220,8 @@ function wireForm(id, type){
     const message = formSummary(form, type);
     const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
     showToast('Відкриваємо WhatsApp із заповненою заявкою. Перевірте її та натисніть «Надіслати».');
-    const whatsappWindow = window.open(whatsappUrl, '_blank');
-    if(!whatsappWindow) window.location.assign(whatsappUrl);
+    const whatsappWindow = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    if(!whatsappWindow) window.location.href = whatsappUrl;
   });
 }
 wireForm('bookingForm','booking');
