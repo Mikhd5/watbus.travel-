@@ -672,3 +672,88 @@ img,video{max-width:100%}
  .service-card,.service-card.is-tilting{transform:none!important;filter:none!important}
  .service-card::before{display:none}
 }
+
+
+/* Wat.Bus signature route preloader — kinetic infinity road + transparent brand mark */
+.site-preloader{
+ position:fixed;inset:0;z-index:2000;display:none;place-items:center;overflow:hidden;
+ color:#fff;background:
+ radial-gradient(ellipse at 50% 46%,rgba(26,58,79,.58) 0%,rgba(7,21,34,0) 42%),
+ radial-gradient(ellipse at 50% 110%,rgba(210,157,43,.10),transparent 44%),
+ #061321;isolation:isolate
+}
+.js .site-preloader{display:grid}
+.site-preloader::before,.site-preloader::after{content:"";position:absolute;inset:0;pointer-events:none}
+.site-preloader::before{
+ opacity:.15;background-image:linear-gradient(rgba(170,195,215,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(170,195,215,.12) 1px,transparent 1px);
+ background-size:62px 62px;mask-image:radial-gradient(ellipse at center,#000 0%,transparent 76%)
+}
+.site-preloader::after{
+ opacity:.16;background:repeating-linear-gradient(115deg,transparent 0 90px,rgba(255,255,255,.025) 91px,transparent 92px 180px);
+ animation:preloaderTexture 18s linear infinite
+}
+.preloader-grid{position:absolute;inset:0;background:radial-gradient(circle at center,transparent 0 30%,rgba(0,0,0,.26) 100%);pointer-events:none}
+.preloader-aura{position:absolute;width:min(66vw,760px);aspect-ratio:1;border:1px solid rgba(242,189,66,.075);border-radius:50%;pointer-events:none}
+.preloader-aura::before,.preloader-aura::after{content:"";position:absolute;inset:9%;border:1px solid rgba(154,190,214,.065);border-radius:50%}
+.preloader-aura::after{inset:20%;border-style:dashed;animation:preloaderOrbit 48s linear infinite}
+.preloader-aura-one{transform:scaleY(.48) rotate(-12deg)}
+.preloader-aura-two{width:min(86vw,980px);transform:scaleY(.32) rotate(22deg);border-color:rgba(242,189,66,.045)}
+.preloader-content{position:relative;z-index:1;width:min(900px,calc(100% - 36px));display:flex;flex-direction:column;align-items:center;text-align:center}
+.preloader-kicker{display:flex;align-items:center;gap:11px;color:#aab8c6;font-size:9px;font-weight:800;letter-spacing:.28em;opacity:0;animation:preloaderRise .7s .12s ease forwards}
+.preloader-kicker-line{width:30px;height:1px;background:#DCA934}
+.preloader-kicker-dot{width:4px;height:4px;border-radius:50%;background:#F2BD42;box-shadow:0 0 12px #F2BD42}
+.preloader-scene{position:relative;width:100%;aspect-ratio:900/360;margin:5px 0 -2px;display:grid;place-items:center}
+.preloader-route{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.preloader-road-bed{stroke:#142c40;stroke-width:23;stroke-linecap:round;opacity:.82}
+.preloader-road-edge{stroke:url(#preloaderRoad);stroke-width:1.1;stroke-linecap:round;opacity:.85}
+.preloader-route-line{stroke:#F2BD42;stroke-width:1.8;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 5px rgba(242,189,66,.9));animation:preloaderDraw 1.55s .15s cubic-bezier(.65,0,.25,1) forwards}
+.preloader-route-echo{stroke:rgba(255,225,150,.55);stroke-width:1;stroke-dasharray:.012 .026;stroke-linecap:round;opacity:.8;animation:preloaderDash 2.8s linear infinite}
+.preloader-route-node{fill:#F2BD42;filter:drop-shadow(0 0 7px rgba(242,189,66,.9));animation:preloaderNode 1.9s ease-in-out infinite}
+.preloader-route-node-end{animation-delay:.9s}
+.preloader-van{transform-origin:center;opacity:0;animation:preloaderVanIn .5s 1.4s ease forwards}
+.preloader-logo-frame{position:relative;z-index:2;width:clamp(150px,22vw,230px);height:clamp(95px,13vw,145px);display:grid;place-items:center}
+.preloader-logo-halo{position:absolute;width:125%;height:125%;border-radius:50%;background:radial-gradient(ellipse,rgba(242,189,66,.15),rgba(242,189,66,.045) 40%,transparent 72%);filter:blur(10px);animation:preloaderHalo 3.2s ease-in-out infinite}
+.preloader-logo{position:relative;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 12px 24px rgba(0,0,0,.46)) drop-shadow(0 0 13px rgba(242,189,66,.19));opacity:0;transform:translateY(12px) scale(.92);animation:preloaderLogoIn .9s .45s cubic-bezier(.2,.8,.2,1) forwards}
+.preloader-copy{display:flex;flex-direction:column;gap:9px;margin-top:-2px}
+.preloader-eyebrow{color:#F2BD42;font-size:9px;font-weight:800;letter-spacing:.19em;opacity:0;animation:preloaderRise .65s .65s ease forwards}
+.preloader-message{font-size:clamp(15px,2vw,20px);font-weight:600;letter-spacing:-.025em;color:#F5F7F9;opacity:0;animation:preloaderRise .65s .8s ease forwards}
+.preloader-progress{width:min(210px,48vw);height:2px;background:rgba(255,255,255,.12);margin-top:23px;overflow:hidden;border-radius:9px;opacity:0;animation:preloaderRise .5s .82s ease forwards}
+.preloader-progress span{display:block;width:38%;height:100%;border-radius:9px;background:linear-gradient(90deg,transparent,#F2BD42,#FFF0C2);box-shadow:0 0 12px #F2BD42;animation:preloaderProgress 1.25s .1s cubic-bezier(.55,.05,.25,1) infinite}
+.preloader-countries{display:flex;align-items:center;gap:14px;margin-top:25px;color:#8FA0AE;font-size:8px;font-weight:800;letter-spacing:.13em;opacity:0;animation:preloaderRise .65s .95s ease forwards}
+.preloader-countries span{display:flex;align-items:center;gap:6px}
+.preloader-countries i{font-style:normal;color:#EFC45B;font-size:8px}
+.preloader-countries b{width:22px;height:1px;background:linear-gradient(90deg,transparent,#DCA934,transparent);position:relative}
+.preloader-countries b::after{content:"";position:absolute;width:3px;height:3px;left:50%;top:-1px;border-radius:50%;background:#F2BD42;box-shadow:0 0 7px #F2BD42}
+.preloader-index{position:absolute;right:clamp(18px,4vw,56px);bottom:clamp(18px,3vw,38px);font-size:9px;letter-spacing:.18em;color:#718494}
+.preloader-index span{color:#DCA934;margin:0 6px}
+.site-preloader.is-leaving{pointer-events:none;animation:preloaderExit .72s cubic-bezier(.76,0,.24,1) forwards}
+.site-preloader.is-leaving .preloader-content{animation:preloaderContentExit .45s ease forwards}
+@keyframes preloaderRise{to{opacity:1;transform:translateY(0)}}
+@keyframes preloaderLogoIn{to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes preloaderDraw{to{stroke-dashoffset:0}}
+@keyframes preloaderDash{to{stroke-dashoffset:-.076}}
+@keyframes preloaderNode{0%,100%{opacity:.5;transform:scale(.8)}50%{opacity:1;transform:scale(1.35)}}
+@keyframes preloaderVanIn{to{opacity:1}}
+@keyframes preloaderHalo{0%,100%{opacity:.65;transform:scale(.9)}50%{opacity:1;transform:scale(1.08)}}
+@keyframes preloaderProgress{0%{transform:translateX(-120%)}100%{transform:translateX(380%)}}
+@keyframes preloaderOrbit{to{transform:rotate(360deg)}}
+@keyframes preloaderTexture{to{transform:translateX(180px)}}
+@keyframes preloaderExit{to{opacity:0;visibility:hidden}}
+@keyframes preloaderContentExit{to{opacity:0;transform:translateY(-10px) scale(.98);filter:blur(4px)}}
+@media(max-width:600px){
+ .preloader-content{width:calc(100% - 22px)}
+ .preloader-scene{width:124%;max-width:none;margin:4px 0 -7px}
+ .preloader-logo-frame{width:150px;height:100px}
+ .preloader-road-bed{stroke-width:28}
+ .preloader-kicker{font-size:8px;letter-spacing:.19em}
+ .preloader-countries{gap:8px;font-size:7px;margin-top:21px}
+ .preloader-countries b{width:12px}
+ .preloader-index{font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){
+ .preloader-aura::after,.preloader-route-line,.preloader-route-echo,.preloader-route-node,.preloader-van,
+ .preloader-logo-halo,.preloader-progress span,.site-preloader::after{animation:none!important}
+ .preloader-route-line{stroke-dashoffset:0}
+ .preloader-logo,.preloader-kicker,.preloader-eyebrow,.preloader-message,.preloader-progress,.preloader-countries{opacity:1;transform:none;animation:none}
+ .site-preloader.is-leaving{animation-duration:.25s}
+}
