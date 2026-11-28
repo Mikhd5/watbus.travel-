@@ -799,3 +799,24 @@ img,video{max-width:100%}
  .preloader-route-track{margin-inline:5px;width:16px}
  .preloader-cinema-footer{bottom:16px}
 }
+
+
+/* Remove every extra still-photo layer: normal mode = one video, fallback mode = one image. */
+.site-preloader.preloader-cinema{background:#030a10 !important}
+.site-preloader.preloader-cinema:not(.poster-only)::before{
+ content:none !important;
+ display:none !important;
+ background:none !important
+}
+.site-preloader.preloader-cinema.poster-only::before{
+ content:"" !important;
+ display:block !important;
+ position:absolute;
+ z-index:0;
+ inset:0;
+ background:url('./hero-van.webp') center 54%/cover no-repeat !important;
+ opacity:1 !important;
+ filter:brightness(.52) saturate(.88) !important
+}
+.site-preloader.preloader-cinema.poster-only .preloader-cinema-video{display:none !important}
+.site-preloader.preloader-cinema:not(.poster-only) .preloader-cinema-video{display:block}
