@@ -8,16 +8,17 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Wat.Bus — комфортні поїздки до Європи" />
   <meta property="og:description" content="Пасажирські перевезення, доставка посилок та допомога з працевлаштуванням." />
-  <meta property="og:image" content="./hero-van.webp" />
+  <meta property="og:image" content="https://watbustravel.vercel.app/hero-van.webp" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Wat.Bus — комфортні поїздки до Європи" />
   <meta name="twitter:description" content="Пасажирські перевезення, доставка посилок та допомога з працевлаштуванням." />
-  <meta name="twitter:image" content="./hero-van.webp" />
+  <meta name="twitter:image" content="https://watbustravel.vercel.app/hero-van.webp" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <title>Wat.Bus — комфортні поїздки до Європи</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="./hero-van.webp" fetchpriority="high" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -167,7 +168,7 @@
             <label class="field field-wide"><span>Коментар (необов’язково)</span><textarea name="comment" rows="2" placeholder="Багаж, діти, побажання щодо адреси…"></textarea></label>
           </div>
           <button type="submit" class="btn btn-gold btn-submit">Надіслати заявку <span>→</span></button>
-          <p class="form-note">Надсилання заявки не є підтвердженням бронювання. Деталі поїздки узгоджуються з менеджером.</p>
+          <p class="form-note">Після натискання відкриється WhatsApp із готовим текстом. Натисніть «Надіслати», щоб передати заявку менеджеру. Заявка не є підтвердженням бронювання.</p>
         </form>
       </div>
     </section>
@@ -191,6 +192,7 @@
             <label class="field"><span>Куди</span><select name="to" required><option value="">Країна отримання</option><option>Україна</option><option>Польща</option><option>Німеччина</option></select></label>
             <label class="field field-wide"><span>Що передаєте?</span><input name="parcel" placeholder="Коротко опишіть посилку та її розмір"></label>
             <button class="btn btn-dark btn-submit" type="submit">Надіслати заявку <span>→</span></button>
+            <p class="form-note form-note-dark">Відкриється WhatsApp із заповненою заявкою. Перевірте дані та натисніть «Надіслати».</p>
           </form>
         </div>
       </div>
@@ -211,7 +213,7 @@
             </div>
             <p class="jobs-disclaimer">Це приклади професій, які зустрічалися в публікаціях Wat.Bus. Актуальність вакансій, оплату та умови необхідно уточнювати.</p>
           </div>
-          <form class="job-form reveal delay-1" id="jobForm"><span class="micro-label">АНКЕТА КАНДИДАТА</span><h3>Розкажіть про себе</h3><p>Залиште контакти — обговоримо ваші побажання.</p><label class="field"><span>Ваше ім’я</span><input name="name" placeholder="Ім’я та прізвище" required></label><label class="field"><span>Телефон</span><input name="phone" type="tel" placeholder="+380…" required></label><label class="field"><span>Яка робота цікавить?</span><select name="role" required><option value="">Оберіть напрямок</option><option>Склад / логістика</option><option>Комплектування замовлень</option><option>Будівництво</option><option>Інше</option></select></label><label class="field"><span>Додаткова інформація</span><textarea name="details" rows="3" placeholder="Досвід, місто, побажання…"></textarea></label><button class="btn btn-gold btn-submit" type="submit">Надіслати анкету <span>→</span></button></form>
+          <form class="job-form reveal delay-1" id="jobForm"><span class="micro-label">АНКЕТА КАНДИДАТА</span><h3>Розкажіть про себе</h3><p>Залиште контакти — обговоримо ваші побажання.</p><label class="field"><span>Ваше ім’я</span><input name="name" placeholder="Ім’я та прізвище" required></label><label class="field"><span>Телефон</span><input name="phone" type="tel" placeholder="+380…" required></label><label class="field"><span>Яка робота цікавить?</span><select name="role" required><option value="">Оберіть напрямок</option><option>Склад / логістика</option><option>Комплектування замовлень</option><option>Будівництво</option><option>Інше</option></select></label><label class="field"><span>Додаткова інформація</span><textarea name="details" rows="3" placeholder="Досвід, місто, побажання…"></textarea></label><button class="btn btn-gold btn-submit" type="submit">Надіслати анкету <span>→</span></button><p class="form-note form-note-dark">Анкета відкриється у WhatsApp. Щоб менеджер її отримав, натисніть «Надіслати».</p></form>
         </div>
       </div>
     </section>
@@ -243,12 +245,15 @@
         <div class="contacts-top reveal"><div><div class="eyebrow eyebrow-light"><span></span> Контакти</div><h2 id="contactsTitle">Час вирушати?<br><em>Ми на зв’язку.</em></h2><p>Зателефонуйте або напишіть у зручний месенджер, щоб уточнити маршрут, дату та умови.</p></div><div class="contacts-watermark">Wat<span>Bus</span></div></div>
         <div class="contact-grid">
           <div class="contact-card reveal"><span class="micro-label">ОСНОВНІ НОМЕРИ З РЕКЛАМНИХ МАТЕРІАЛІВ</span><a href="tel:+380995112939">+380 99 511 29 39 <span>↗</span></a><a href="tel:+380661176362">+380 66 117 63 62 <span>↗</span></a><a href="tel:+380966549080">+380 96 654 90 80 <span>↗</span></a><small>Актуальність номерів і доступність месенджерів варто підтвердити перед запуском.</small></div>
-          <div class="contact-side reveal delay-1"><div class="contact-mini"><span>МЕСЕНДЖЕРИ</span><div class="messenger-pills"><a href="https://t.me/wat_bus" target="_blank" rel="noopener">Telegram ↗</a><a href="https://www.instagram.com/wat.bus/" target="_blank" rel="noopener">Instagram ↗</a><a href="https://www.facebook.com/share/1CW7aaH7NP/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook ↗</a></div></div><div class="contact-mini"><span>ГЕОГРАФІЯ</span><b>Волинь · Рівненщина · Польща</b><small>Німеччина зазначена серед напрямків — міста уточнюються.</small></div></div>
+          <div class="contact-side reveal delay-1"><div class="contact-mini"><span>МЕСЕНДЖЕРИ</span><div class="messenger-pills"><a class="messenger-whatsapp" href="https://wa.me/380661176362" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a><a href="https://t.me/wat_bus" target="_blank" rel="noopener noreferrer">Telegram ↗</a><a href="https://www.instagram.com/wat.bus/" target="_blank" rel="noopener">Instagram ↗</a><a href="https://www.facebook.com/share/1CW7aaH7NP/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook ↗</a></div></div><div class="contact-mini"><span>ГЕОГРАФІЯ</span><b>Волинь · Рівненщина · Польща</b><small>Німеччина зазначена серед напрямків — міста уточнюються.</small></div></div>
         </div>
         <footer class="site-footer"><a class="brand" href="#top"><span class="brand-swoosh"></span><span class="brand-light">Wat</span><span class="brand-gold">Bus</span></a><span>© <span id="year"></span> Wat.Bus. Усі права захищені.</span><a href="#top" class="back-top">На початок ↑</a></footer>
       </div>
     </section>
   </main>
+  <a class="whatsapp-float" href="https://wa.me/380661176362?text=%D0%92%D1%96%D1%82%D0%B0%D1%8E!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D1%82%D0%BE%D1%87%D0%BD%D0%B8%D1%82%D0%B8%20%D0%B4%D0%B5%D1%82%D0%B0%D0%BB%D1%96%20%D0%BF%D0%BE%D1%97%D0%B7%D0%B4%D0%BA%D0%B8." target="_blank" rel="noopener noreferrer" aria-label="Написати Wat.Bus у WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 11.7a8.2 8.2 0 0 1-12.1 7.2L4 20l1.1-4a8.2 8.2 0 1 1 15.1-4.3Z"/><path d="M9 8.7c.2-.5.4-.5.7-.5h.5c.2 0 .4 0 .5.4l.8 1.8c.1.3.1.5-.1.7l-.6.7c-.2.2-.2.4-.1.6.2.4.8 1.2 1.6 1.8.8.6 1.4.8 1.7.9.3.1.5 0 .7-.2l.8-.9c.2-.2.4-.3.7-.2l1.7.8c.3.1.4.2.4.4 0 .3-.2 1.3-.8 1.8-.5.5-1.2.7-1.8.6-1.1-.2-2.5-.8-3.9-2-1.3-1.1-2.2-2.5-2.6-3.5-.4-1.1-.2-2 .1-2.5Z"/></svg>
+  </a>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="app.js"></script>
 </body>
