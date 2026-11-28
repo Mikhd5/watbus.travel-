@@ -91,9 +91,8 @@ const today = new Date();
 const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0,10);
 dateInput.min = localToday;
 
-// Form submission: prepare a message in the official Wat.Bus Telegram chat.
-// Telegram cannot send messages silently from a static website without a bot/backend.
-// The visitor reviews the prepared message and presses Send in Telegram.
+// Form submission: open WhatsApp with the completed request addressed to Wat.Bus.
+const WHATSAPP_NUMBER = '380661176362';
 const toast = $('#toast');
 let toastTimer;
 function showToast(message){
@@ -113,14 +112,19 @@ function formSummary(form, type){
     direction:'Напрямок', origin:'Місто відправлення', destination:'Місто прибуття',
     date:'Дата поїздки', passengers:'Кількість пасажирів', name:"Ім’я",
     phone:'Телефон', comment:'Коментар', from:'Звідки', to:'Куди',
-    parcel:'Тип посилки', role:'Бажана вакансія', details:'Додаткова інформація', experience:'Досвід роботи',
-    country:'Країна', position:'Бажана вакансія'
+    parcel:'Що передають', role:'Бажана вакансія', details:'Додаткова інформація'
   };
   const details = Object.entries(data)
     .filter(([key, value]) => value && fieldLabels[key])
-    .map(([key, value]) => `${fieldLabels[key]}: ${value}`)
-    .join('\\n');
-  return `${headings[type]}\\n\\n${details}\\n\\nНадіслано із сайту Wat.Bus`;
+    .map(([key, value]) => {
+      if (key === 'date' && /^\d{4}-\d{2}-\d{2}$/.test(value)) {
+        const [year, month, day] = value.split('-');
+        value = `${day}.${month}.${year}`;
+      }
+      return `${fieldLabels[key]}: ${String(value).trim()}`;
+    })
+    .join('\n');
+  return `${headings[type]}\n\n${details}\n\nЗаявка з сайту Wat.Bus`;
 }
 function wireForm(id, type){
   const form = document.getElementById(id);
@@ -129,10 +133,10 @@ function wireForm(id, type){
     event.preventDefault();
     if(!form.reportValidity()) return;
     const message = formSummary(form, type);
-    const telegramUrl = `https://t.me/wat_bus?text=${encodeURIComponent(message)}`;
-    const telegramWindow = window.open(telegramUrl, '_blank');
-    if(!telegramWindow) window.location.assign(telegramUrl);
-    showToast('Відкриваємо Telegram із заповненою заявкою. Перевірте текст і натисніть «Надіслати» у чаті Wat.Bus.');
+    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    showToast('Відкриваємо WhatsApp із заповненою заявкою. Перевірте її та натисніть «Надіслати».');
+    const whatsappWindow = window.open(whatsappUrl, '_blank');
+    if(!whatsappWindow) window.location.assign(whatsappUrl);
   });
 }
 wireForm('bookingForm','booking');
