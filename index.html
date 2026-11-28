@@ -24,11 +24,7 @@
 </head>
 <body>
   <div class="site-preloader preloader-cinema" id="sitePreloader" role="status" aria-live="polite" aria-label="Завантаження Wat.Bus">
-    <video class="preloader-cinema-video" id="preloaderVideo" muted playsinline webkit-playsinline preload="none" poster="./hero-van.webp" aria-hidden="true">
-      <source src="./watbus-hero-desktop.mp4" type="video/mp4" media="(min-width:761px)">
-      <source src="./watbus-hero-mobile.mp4" type="video/mp4" media="(max-width:760px)">
-      <source src="./watbus-hero-background-final.mp4" type="video/mp4">
-    </video>
+    <video class="preloader-cinema-video" id="preloaderVideo" muted playsinline webkit-playsinline preload="none" poster="./hero-van.webp" data-desktop-src="./watbus-hero-desktop.mp4" data-mobile-src="./watbus-hero-mobile.mp4" aria-hidden="true"></video>
     <div class="preloader-cinema-overlay" aria-hidden="true"></div>
     <div class="preloader-cinema-grain" aria-hidden="true"></div>
     <div class="preloader-cinema-light" aria-hidden="true"></div>
@@ -57,6 +53,24 @@
       <div class="preloader-cinema-footer-note">WAT.BUS <span>TRAVEL EXPERIENCE</span></div>
     </footer>
   </div>
+  
+  <script>
+    /* Independent fail-open: never let a broken video or app script block the page. */
+    (() => {
+      const screen = document.getElementById('sitePreloader');
+      if (!screen) return;
+      window.setTimeout(() => {
+        if (!screen.isConnected) return;
+        document.querySelectorAll('.reveal').forEach(element => element.classList.add('visible'));
+        screen.classList.add('is-leaving');
+        screen.setAttribute('aria-hidden', 'true');
+        window.setTimeout(() => {
+          screen.remove();
+          document.documentElement.classList.remove('js');
+        }, 920);
+      }, 3600);
+    })();
+  </script>
   <div class="progress-line" aria-hidden="true"><span id="pageProgress"></span></div>
   <header class="site-header" id="top">
     <div class="nav-wrap container">
@@ -82,7 +96,7 @@
   <main>
     <!-- 01 / HERO -->
     <section class="hero section-dark" aria-labelledby="heroTitle">
-      <video class="hero-video" muted loop playsinline webkit-playsinline preload="none" poster="./hero-van.webp" aria-hidden="true"><source src="./watbus-hero-desktop.mp4" type="video/mp4" media="(min-width:761px)"><source src="./watbus-hero-mobile.mp4" type="video/mp4" media="(max-width:760px)"><source src="./watbus-hero-background-final.mp4" type="video/mp4"></video>
+      <video class="hero-video" muted loop playsinline webkit-playsinline preload="none" poster="./hero-van.webp" data-desktop-src="./watbus-hero-desktop.mp4" data-mobile-src="./watbus-hero-mobile.mp4" aria-hidden="true"></video>
       <div class="hero-shade" aria-hidden="true"></div>
       <div class="hero-content container">
         <div class="hero-copy reveal">
