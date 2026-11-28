@@ -261,34 +261,38 @@ if ('IntersectionObserver' in window) {
 }
 
 
-// Wat.Bus signature preloader lifecycle — never waits for the background video.
+
+
+// WAT.BUS cinematic preloader — short editorial intro, independent of video loading.
 (() => {
   const screen = document.getElementById('sitePreloader');
   if (!screen) return;
   const message = document.getElementById('preloaderMessage');
   const startedAt = performance.now();
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const stages = reduced
-    ? [{at:0,text:'Готуємо вашу подорож'}]
-    : [{at:0,text:'Прокладаємо маршрут'},{at:420,text:'З’єднуємо Україну та Європу'},{at:860,text:'Готуємо вашу подорож'}];
+  const stages = [
+    {at:0,text:'ГОТУЄМО ВАШУ ПОДОРОЖ'},
+    {at:430,text:'УКРАЇНА  /  ПОЛЬЩА  /  НІМЕЧЧИНА'},
+    {at:880,text:'WAT.BUS — ВАША ДОРОГА ПОЧИНАЄТЬСЯ ТУТ'}
+  ];
   let stageIndex = 0;
   const stageTimer = window.setInterval(() => {
     const elapsed = performance.now() - startedAt;
     while (stageIndex + 1 < stages.length && elapsed >= stages[stageIndex + 1].at) stageIndex++;
     if (message) message.textContent = stages[stageIndex].text;
     if (stageIndex === stages.length - 1) window.clearInterval(stageTimer);
-  }, 90);
-  const minimumTime = reduced ? 320 : 1250;
+  }, 80);
+  const minDuration = reduced ? 260 : 1420;
   const finish = () => {
-    const remaining = Math.max(0, minimumTime - (performance.now() - startedAt));
+    const delay = Math.max(0, minDuration - (performance.now() - startedAt));
     window.setTimeout(() => {
       screen.classList.add('is-leaving');
-      screen.setAttribute('aria-hidden', 'true');
+      screen.setAttribute('aria-hidden','true');
       window.setTimeout(() => {
         screen.remove();
         document.documentElement.classList.remove('js');
-      }, reduced ? 280 : 760);
-    }, remaining);
+      }, reduced ? 230 : 900);
+    }, delay);
   };
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', finish, {once:true});
