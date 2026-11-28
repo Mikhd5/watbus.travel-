@@ -382,3 +382,10 @@ body{overflow-x:clip}
 .route-map-art .route-corridors path{stroke:#f5c653;stroke-width:3.8;stroke-dasharray:8 8;filter:drop-shadow(0 0 3px rgba(242,189,66,.35))}
 .route-map-art .route-direction-arrows path{stroke:#ffe08a;stroke-width:5.5;filter:drop-shadow(0 1px 2px rgba(0,0,0,.85))}
 @media(max-width:580px){.route-map-art .route-corridors path{stroke-width:4.2;stroke-dasharray:7 7}.route-map-art .route-direction-arrows path{stroke-width:6.5}}
+
+
+/* Wat.Bus uploaded transparent brand mark */
+.brand{display:inline-flex;align-items:center;justify-content:flex-start;line-height:0;flex:0 0 auto}
+.brand-logo{display:block;width:150px;height:auto;max-height:48px;object-fit:contain;object-position:left center}
+.site-footer .brand-logo{width:124px;max-height:40px}
+@media(max-width:580px){.brand-logo{width:132px;max-height:43px}.site-footer .brand-logo{width:112px;max-height:36px}}
