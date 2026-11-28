@@ -242,3 +242,20 @@ body{overflow-x:clip}
   .feedback-links a{padding:15px 2px}
   .contact-card,.contact-side{padding:20px 0}
 }
+
+
+/* Route map: let the geography fill the panel and stay legible on phones. */
+.route-map{display:block;width:100%;height:335px;margin:8px auto 12px;overflow:visible}
+.route-map-panel{min-height:0;background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));border-color:rgba(196,215,229,.22);border-radius:26px}
+.map-topline{gap:12px;flex-wrap:wrap}
+.live-indicator{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.live-indicator i{margin:0}
+.map-legend{padding-top:4px;flex-wrap:wrap}
+.map-disclaimer{line-height:1.5}
+@media(max-width:580px){
+  .route-map{height:260px;margin:4px auto 8px}
+  .route-map-panel{padding:15px 13px 13px;border-radius:22px}
+  .map-topline{font-size:8px;letter-spacing:.11em}
+  .map-legend{gap:12px;font-size:9px}
+  .map-disclaimer{font-size:9px}
+}
