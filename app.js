@@ -38,14 +38,14 @@ $('#year').textContent = new Date().getFullYear();
 // Scroll reveals: avoid hidden content when motion is reduced or observers are unavailable.
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (reduceMotion || !('IntersectionObserver' in window)) {
-  $('.reveal').forEach(el => el.classList.add('visible'));
+  $$('.reveal').forEach(el => el.classList.add('visible'));
 } else {
   const revealObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach(entry => {
       if(entry.isIntersecting){ entry.target.classList.add('visible'); observer.unobserve(entry.target); }
     });
   }, {threshold:.1, rootMargin:'0px 0px -48px 0px'});
-  $('.reveal').forEach(el => revealObserver.observe(el));
+  $$('.reveal').forEach(el => revealObserver.observe(el));
 }
 
 // Start the cinematic hero only when it is visible and the device allows motion/data use.
