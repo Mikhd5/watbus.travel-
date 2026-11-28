@@ -1,0 +1,140 @@
+const $ = (selector, root = document) => root.querySelector(selector);
+const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+
+// Sticky header, mobile navigation and page progress.
+const header = $('.site-header');
+const menuToggle = $('#menuToggle');
+const mainNav = $('#mainNav');
+const navBackdrop = $('#navBackdrop');
+function closeMenu(){
+  menuToggle.classList.remove('open');
+  menuToggle.setAttribute('aria-expanded','false');
+  mainNav.classList.remove('open');
+  navBackdrop.classList.remove('show');
+  document.body.classList.remove('menu-open');
+}
+menuToggle.addEventListener('click', () => {
+  const open = !mainNav.classList.contains('open');
+  menuToggle.classList.toggle('open', open);
+  menuToggle.setAttribute('aria-expanded', String(open));
+  mainNav.classList.toggle('open', open);
+  navBackdrop.classList.toggle('show', open);
+  document.body.classList.toggle('menu-open', open);
+});
+navBackdrop.addEventListener('click', closeMenu);
+$$('#mainNav a').forEach(link => link.addEventListener('click', closeMenu));
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 28);
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  $('#pageProgress').style.width = `${max > 0 ? (window.scrollY / max) * 100 : 0}%`;
+}, {passive:true});
+$('#year').textContent = new Date().getFullYear();
+
+// Scroll reveal animations.
+const revealObserver = new IntersectionObserver((entries, observer) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){ entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+  });
+}, {threshold:.12, rootMargin:'0px 0px -35px 0px'});
+$$('.reveal').forEach(el => revealObserver.observe(el));
+
+// Route detail tabs — text is grounded in the supplied Wat.Bus materials.
+const routeData = {
+  'ua-pl': {
+    kicker:'НАПРЯМОК З УКРАЇНИ', title:'Україна → Польща', tag:'Регулярні рейси', schedule:'Понеділок та четвер', region:'Волинь та Рівненщина',
+    cities:['Варшава','Лодзь','Познань','Бидгощ','Гожув-Велькопольський','Каліш','Конін','Слубіце','Щецин']
+  },
+  'pl-ua': {
+    kicker:'ЗВОРОТНИЙ НАПРЯМОК', title:'Польща → Україна', tag:'Дату уточнюйте', schedule:'Графік уточнюється', region:'Україна — пункт прибуття уточнюється',
+    cities:['Бидгощ','Тухоля','Сохачев','Варшава','Люблін']
+  },
+  'ua-de': {
+    kicker:'НАПРЯМОК ДО НІМЕЧЧИНИ', title:'Україна ↔ Німеччина', tag:'За погодженням', schedule:'Дати та графік уточнюються', region:'Пункти посадки та прибуття уточнюються',
+    cities:['Німеччина — міста уточнюються']
+  }
+};
+function setRoute(key){
+  const data = routeData[key];
+  $$('.route-tab').forEach(btn => {
+    const active = btn.dataset.route === key;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-selected', String(active));
+  });
+  $('#routeKicker').textContent = data.kicker;
+  $('#routeTitle').textContent = data.title;
+  $('#routeTag').textContent = data.tag;
+  $('#routeSchedule').textContent = data.schedule;
+  $('#routeRegion').textContent = data.region;
+  $('#cityChips').innerHTML = data.cities.map(city => `<span>${city}</span>`).join('');
+}
+$$('.route-tab').forEach(btn => btn.addEventListener('click', () => setRoute(btn.dataset.route)));
+
+// Booking direction controls also update city options.
+const bookingRoutes = {
+  'ua-pl': {label:'Україна → Польща', origin:['Луцьк','Рівне','Інше місто Волині / Рівненщини'], destination:['Варшава','Лодзь','Познань','Бидгощ','Гожув-Велькопольський','Каліш','Конін','Слубіце','Щецин']},
+  'pl-ua': {label:'Польща → Україна', origin:['Бидгощ','Тухоля','Сохачев','Варшава','Люблін'], destination:['Волинська область','Рівненська область','Інше — уточнити']},
+  'ua-de': {label:'Україна ↔ Німеччина', origin:['Україна — уточніть місто'], destination:['Німеччина — місто уточнюється']}
+};
+function populateSelect(select, values, placeholder){
+  select.innerHTML = `<option value="">${placeholder}</option>` + values.map(v => `<option>${v}</option>`).join('');
+}
+function setBookingRoute(key){
+  const data = bookingRoutes[key];
+  $$('.form-route').forEach(btn => btn.classList.toggle('active', btn.dataset.bookRoute === key));
+  $('#bookingDirection').value = data.label;
+  populateSelect($('#originSelect'), data.origin, 'Оберіть місто');
+  populateSelect($('#destinationSelect'), data.destination, 'Оберіть місто');
+}
+$$('.form-route').forEach(btn => btn.addEventListener('click', () => setBookingRoute(btn.dataset.bookRoute)));
+const dateInput = $('#travelDate');
+const today = new Date();
+const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0,10);
+dateInput.min = localToday;
+
+// Front-end form handling: no server/Telegram delivery is connected in this prototype.
+const toast = $('#toast');
+let toastTimer;
+function showToast(message){
+  toast.textContent = message;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 5200);
+}
+function formSummary(form, type){
+  const data = Object.fromEntries(new FormData(form).entries());
+  const labels = {
+    booking:`Заявка на поїздку (${data.direction})`,
+    parcel:'Заявка на доставку посилки',
+    job:'Анкета кандидата'
+  };
+  const details = Object.entries(data).filter(([k,v]) => v).map(([k,v]) => `${k}: ${v}`).join('\n');
+  return `${labels[type]}\n${details}`;
+}
+function wireForm(id, type, message){
+  const form = document.getElementById(id);
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    if(!form.reportValidity()) return;
+    const summary = formSummary(form,type);
+    try { navigator.clipboard?.writeText(summary); } catch(e) {}
+    showToast(message);
+    form.reset();
+    if(type === 'booking') setBookingRoute('ua-pl');
+  });
+}
+wireForm('bookingForm','booking','Дякуємо! Форма працює в демонстраційному режимі: підключення надсилання заявок менеджеру ще не налаштовано.');
+wireForm('parcelForm','parcel','Дякуємо! Заявка підготовлена. Для реального надсилання потрібно підключити канал приймання заявок.');
+wireForm('jobForm','job','Дякуємо! Анкета заповнена в демо-режимі. Серверне надсилання ще не підключене.');
+
+// Give nav the active section as the user scrolls.
+const sections = $$('main section[id], main section[aria-labelledby]');
+const navLinks = $$('#mainNav a');
+const sectionObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      const id = entry.target.id;
+      navLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === `#${id}`));
+    }
+  });
+}, {rootMargin:'-35% 0px -55% 0px'});
+sections.forEach(section => { if(section.id) sectionObserver.observe(section); });
