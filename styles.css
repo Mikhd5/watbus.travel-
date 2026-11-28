@@ -475,3 +475,90 @@ body{overflow-x:clip}
 @media(max-width:580px){
   .hero-video{object-position:58% center}
 }
+
+
+/* Wat.Bus performance + motion refinement — final responsive layer */
+:root{scrollbar-gutter:stable}
+html{scroll-behavior:smooth;text-size-adjust:100%;-webkit-text-size-adjust:100%}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img,video{max-width:100%}
+.hero{isolation:isolate;background-color:#061321;background-size:cover;background-position:center}
+.hero.video-static{background-image:linear-gradient(90deg,rgba(6,19,33,.82),rgba(6,19,33,.22)),url('./hero-van.webp')}
+.hero-video{opacity:0;transition:opacity .7s cubic-bezier(.2,.7,.2,1);will-change:opacity}
+.hero-video.is-playing{opacity:1}
+.hero-shade{z-index:1;pointer-events:none}
+.hero-content,.hero-bottom{z-index:2}
+.hero-vehicle-label{z-index:2}
+.btn,.service-card,.route-tab,.feedback-links a,.messenger-pills a,.icon-link{ -webkit-tap-highlight-color:transparent}
+.btn:focus-visible,.main-nav a:focus-visible,.text-link:focus-visible,.route-tab:focus-visible,.messenger-pills a:focus-visible{outline:2px solid var(--gold2);outline-offset:4px}
+.service-card,.feedback-links a,.value-card,.job-item,.contact-card,.route-detail,.form-card{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}
+@media(hover:hover) and (pointer:fine){
+ .service-card:hover{box-shadow:0 24px 55px rgba(2,12,22,.22)}
+ .feedback-links a:hover{transform:translateY(-4px);box-shadow:0 14px 32px rgba(7,21,34,.12)}
+ .value-card:hover{transform:translateY(-3px)}
+ .route-detail:hover{border-color:rgba(242,189,66,.32)}
+}
+@media(min-width:1440px){
+ .container{width:min(1280px,calc(100% - 112px))}
+ .hero{min-height:min(900px,88vh)}
+ .hero h1{font-size:clamp(68px,5vw,82px)}
+ .section-pad{padding-top:116px;padding-bottom:116px}
+}
+@media(max-width:1100px){
+ .main-nav{gap:clamp(8px,1.25vw,14px)}
+ .nav-wrap{gap:12px}
+ .brand-logo{width:132px}
+ .btn-nav{padding:10px 12px}
+ .hero-vehicle-label{max-width:calc(100% - 44px)}
+}
+@media(max-width:860px){
+ .section-pad{padding-top:76px;padding-bottom:76px}
+ .hero{min-height:760px;padding:104px 0 88px}
+ .hero-content{min-height:560px}
+ .hero-video{object-position:62% center}
+ .hero-shade{background:linear-gradient(180deg,rgba(6,19,33,.98) 0%,rgba(6,19,33,.86) 32%,rgba(6,19,33,.42) 68%,rgba(7,21,34,.94) 100%)}
+ .booking-container{gap:26px}
+ .route-layout{gap:18px}
+ .service-card{min-width:0}
+ .hero-vehicle-label{bottom:78px}
+}
+@media(max-width:580px){
+ .section-pad{padding-top:62px;padding-bottom:62px}
+ .hero{min-height:710px;padding:94px 0 80px}
+ .hero-content{min-height:535px}
+ .hero-video{object-position:64% center}
+ .hero h1{font-size:clamp(35px,9.4vw,41px);letter-spacing:-1.6px;line-height:1.08}
+ .hero-lead{font-size:12px;max-width:34em}
+ .hero-points{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ .hero-point{min-width:0;padding:6px 4px;gap:5px;font-size:clamp(7px,2vw,9px);line-height:1.25}
+ .hero-point .point-icon{width:26px;height:26px;font-size:17px;flex:0 0 auto}
+ .hero-actions{gap:12px}
+ .hero-actions .btn-large{width:100%;justify-content:space-between;padding:14px 18px}
+ .hero-vehicle-label{left:17px;right:auto;bottom:58px;max-width:calc(100% - 34px);font-size:8px}
+ .form-grid,.inline-form{grid-template-columns:minmax(0,1fr)}
+ .form-grid .field-wide,.inline-form .field-wide{grid-column:1}
+ .form-route-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .form-route{font-size:clamp(7px,1.9vw,9px);padding-inline:3px}
+ .contact-side{grid-template-columns:1fr}
+ .service-ribbon{grid-template-columns:1fr 1fr}
+ .parcel-countries{flex-wrap:wrap}
+ .route-map-panel{min-height:0}
+ .route-map{height:auto;min-height:190px}
+}
+@media(max-width:380px){
+ .container{width:calc(100% - 28px)}
+ .brand-logo{width:116px}
+ .hero{min-height:690px}
+ .hero h1{font-size:34px}
+ .hero-point{font-size:7px}
+ .form-card{padding:18px 13px}
+ .form-route{font-size:7px}
+ .contact-card>a{font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .reveal{opacity:1!important;transform:none!important}
+ .hero-video{display:none!important}
+ .hero.video-static{background-image:linear-gradient(90deg,rgba(6,19,33,.82),rgba(6,19,33,.22)),url('./hero-van.webp')}
+}
