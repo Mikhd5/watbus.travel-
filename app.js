@@ -29,7 +29,7 @@ document.addEventListener('keydown', event => {
     closeMenu({restoreFocus:true});
   }
 });
-$('#mainNav a').forEach(link => link.addEventListener('click', () => closeMenu()));
+$$('#mainNav a').forEach(link => link.addEventListener('click', () => closeMenu()));
 let scrollFrame = 0;
 window.addEventListener('scroll', () => {
   if (scrollFrame) return;
