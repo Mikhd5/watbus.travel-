@@ -120,3 +120,125 @@ body{overflow-x:clip}
 /* Wat.Bus cinematic hero video background */
 @media(max-width:860px){.hero-video{object-position:center 50%;opacity:.62}}
 @media(max-width:580px){.hero-video{object-position:center 50%;opacity:.54}}
+
+
+/* Editorial design refinement — fewer tiles, clearer hierarchy, human details. */
+:root{--gold:#f1bd45;--gold2:#ffda7b;--ink:#132231;--navy:#071522}
+.point-icon,.service-symbol,.ribbon-icon,.meta-icon,.parcel-benefits i,.job-icon,.value-icon,.social-mark{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:auto;height:auto;min-width:0;min-height:0;
+  background:none!important;border:0!important;border-radius:0!important;
+  box-shadow:none!important;text-decoration:none;font-style:normal;
+  line-height:1.1;font-family:system-ui,-apple-system,"Apple Color Emoji","Segoe UI Emoji",sans-serif;
+}
+.point-icon{font-size:25px;flex:0 0 30px}
+.hero-points{gap:0;align-items:center}
+.hero-point{border:0;border-left:1px solid rgba(255,255,255,.22);border-radius:0;background:transparent;padding:7px 15px 7px 13px;backdrop-filter:none;font-size:11px}
+.hero-point:first-child{border-left:0;padding-left:0}
+.hero-point:last-child{padding-right:0}
+.service-card{border-radius:18px 58px 18px 18px;box-shadow:0 12px 34px rgba(13,28,43,.08)}
+.service-card:nth-child(2){border-radius:58px 18px 18px 18px}
+.service-card:nth-child(3){border-radius:18px 18px 58px 18px}
+.service-card:hover{border-radius:18px 42px 18px 18px}
+.service-card:nth-child(2):hover{border-radius:42px 18px 18px 18px}
+.service-card:nth-child(3):hover{border-radius:18px 18px 42px 18px}
+.service-symbol{margin-top:26px;font-size:34px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.16))}
+.service-ribbon{padding:23px 0;margin-top:36px}
+.service-ribbon>div{gap:13px;padding:3px 20px}
+.service-ribbon>div:first-child{padding-left:0}
+.ribbon-icon{font-size:22px;flex:0 0 auto}
+.service-ribbon b{font-size:12px;letter-spacing:-.1px}
+.service-ribbon small{font-size:10px;line-height:1.4}
+.route-tab{border-radius:14px 28px 14px 14px}
+.route-detail{border:0;border-top:1px solid rgba(255,255,255,.17);border-bottom:1px solid rgba(255,255,255,.17);border-radius:0;background:transparent;backdrop-filter:none;padding:23px 0}
+.route-tag{border-radius:4px 14px 4px 14px}
+.route-meta{gap:22px;margin:22px 0}
+.route-meta>div{background:transparent;border-radius:0;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.meta-icon{font-size:22px;flex:0 0 28px}
+.city-chips{gap:0 15px;min-height:0}
+.city-chips span{position:relative;padding:5px 0;border:0;border-radius:0;background:transparent;font-size:10px;color:#e4ebf0}
+.city-chips span:not(:last-child):after{content:"·";color:var(--gold);position:absolute;right:-10px}
+.booking-assurances{gap:13px}
+.booking-assurances span:before{width:auto;height:auto;background:transparent;border-radius:0;margin-right:10px;font-size:13px}
+.form-card{border-radius:22px 54px 22px 22px;box-shadow:0 18px 48px rgba(18,38,54,.09);border-color:rgba(10,28,43,.07)}
+.form-route-tabs{display:flex;gap:12px;padding:0 0 8px;background:transparent;border-radius:0;border-bottom:1px solid #e3e5e4}
+.form-route{border-radius:0;padding:11px 5px 13px;border-bottom:2px solid transparent;font-size:10px}
+.form-route.active{background:transparent!important;color:var(--navy)!important;box-shadow:none;border-bottom-color:var(--gold)}
+.form-route:hover{background:transparent;color:var(--navy)}
+.parcel-countries{gap:10px}
+.parcel-countries span{padding:0;border:0;border-radius:0;background:transparent;font-weight:800}
+.parcel-benefits{gap:15px 22px}
+.parcel-benefits span{align-items:flex-start;line-height:1.5}
+.parcel-benefits i{font-size:21px;flex:0 0 24px}
+.parcel-image{border-radius:52px 18px 52px 18px}
+.parcel-form-wrap{border-radius:20px 48px 20px 20px;box-shadow:0 12px 36px rgba(25,35,43,.055)}
+.job-offers{background:transparent;border:0;border-top:1px solid rgba(255,255,255,.18);border-radius:0;padding:24px 0}
+.job-form{border:1px solid rgba(255,255,255,.14);border-radius:20px 46px 20px 20px;background:rgba(255,255,255,.035);box-shadow:none}
+.job-icon{font-size:27px;flex:0 0 34px}
+.job-item{gap:16px}
+.job-item b{font-size:13px}
+.job-item small{font-size:10px}
+.comfort-list div{gap:17px;padding:14px 0}
+.comfort-list div span{font-size:21px;flex:0 0 29px}
+.comfort-list b{font-size:12px;font-weight:700}
+.comfort-photo{border-radius:18px 76px 18px 18px}
+.about-values{grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:0 32px}
+.value-card{border:0;border-top:1px solid rgba(255,255,255,.16);background:transparent;border-radius:0;padding:20px 0;min-height:0;backdrop-filter:none}
+.value-large{grid-column:1/-1;grid-row:auto;min-height:178px;justify-content:flex-end;background:transparent}
+.value-large:after{right:0;top:-85px;width:160px;height:160px}
+.value-large h3{font-size:29px;letter-spacing:-.8px}
+.value-large p{font-size:12px;max-width:360px}
+.value-icon{font-size:25px;margin-bottom:13px}
+.value-card b{font-size:12px}
+.value-card small{font-size:10px}
+.feedback-links{display:flex;flex-direction:column;gap:0;border-top:1px solid #d9dddc}
+.feedback-links a{padding:18px 4px;border:0;border-bottom:1px solid #d9dddc;border-radius:0;background:transparent;box-shadow:none}
+.feedback-links a:hover{transform:translateX(4px);box-shadow:none;border-color:#d9dddc}
+.social-mark{width:32px;height:32px;font-size:23px}
+.social-mark.facebook-mark{font-family:Arial,sans-serif;font-weight:800;color:#fff;background:#1769aa!important;border-radius:50%!important;font-size:19px}
+.feedback-links a:last-child{grid-column:auto}
+.contact-card,.contact-side{border:0;border-top:1px solid rgba(255,255,255,.17);border-radius:0;padding:24px 0;background:transparent}
+.contact-card{border-bottom:1px solid rgba(255,255,255,.17)}
+.contact-side{gap:28px}
+.messenger-pills a{border:0;border-bottom:1px solid rgba(255,255,255,.13);border-radius:0;padding:10px 0}
+.messenger-pills a.messenger-whatsapp{background:transparent;border-color:rgba(255,255,255,.13);color:#79dfa3}
+.contact-mini>span{font-size:9px;letter-spacing:.13em}
+.whatsapp-float{border-radius:50%;box-shadow:0 7px 22px rgba(0,0,0,.2)}
+@media(max-width:860px){
+  .hero-point{padding:6px 10px;font-size:10px}
+  .hero-point:first-child{padding-left:0}
+  .route-detail{padding:20px 0}
+  .about-values{gap:0 22px}
+}
+@media(max-width:580px){
+  .hero-points{gap:0;justify-content:space-between}
+  .hero-point{padding:6px 7px;font-size:8px;gap:6px}
+  .hero-point:first-child{padding-left:0}
+  .point-icon{font-size:20px;flex-basis:23px}
+  .service-symbol{font-size:29px;margin-top:20px}
+  .service-ribbon{padding:17px 0;gap:8px 0}
+  .service-ribbon>div{padding:8px 7px;align-items:flex-start}
+  .service-ribbon>div:nth-child(2){border-right:0}
+  .service-ribbon>div:nth-child(3){padding-left:0}
+  .ribbon-icon{font-size:19px}
+  .service-ribbon b{font-size:10px}
+  .service-ribbon small{font-size:9px}
+  .route-detail{padding:17px 0}
+  .route-meta{gap:12px;margin:16px 0}
+  .route-meta>div{padding:8px 0}
+  .city-chips{gap:0 13px}
+  .city-chips span{font-size:9px}
+  .form-route-tabs{gap:5px}
+  .form-route{font-size:8px;padding:10px 3px 12px}
+  .parcel-benefits{grid-template-columns:1fr;gap:9px}
+  .job-offers{padding:20px 0}
+  .job-icon{font-size:24px;flex-basis:30px}
+  .comfort-list div{gap:12px;padding:12px 0}
+  .comfort-list div span{font-size:19px;flex-basis:26px}
+  .about-values{grid-template-columns:1fr;gap:0}
+  .value-large{min-height:145px;grid-column:auto}
+  .value-large h3{font-size:23px}
+  .value-card{padding:16px 0}
+  .feedback-links a{padding:15px 2px}
+  .contact-card,.contact-side{padding:20px 0}
+}
