@@ -91,7 +91,9 @@ const today = new Date();
 const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0,10);
 dateInput.min = localToday;
 
-// Front-end form handling: no server/Telegram delivery is connected in this prototype.
+// Form submission: prepare a message in the official Wat.Bus Telegram chat.
+// Telegram cannot send messages silently from a static website without a bot/backend.
+// The visitor reviews the prepared message and presses Send in Telegram.
 const toast = $('#toast');
 let toastTimer;
 function showToast(message){
@@ -102,29 +104,40 @@ function showToast(message){
 }
 function formSummary(form, type){
   const data = Object.fromEntries(new FormData(form).entries());
-  const labels = {
-    booking:`Заявка на поїздку (${data.direction})`,
-    parcel:'Заявка на доставку посилки',
-    job:'Анкета кандидата'
+  const headings = {
+    booking:'ЗАЯВКА НА ПОЇЗДКУ',
+    parcel:'ЗАЯВКА НА ДОСТАВКУ ПОСИЛКИ',
+    job:'АНКЕТА ДЛЯ ПРАЦЕВЛАШТУВАННЯ'
   };
-  const details = Object.entries(data).filter(([k,v]) => v).map(([k,v]) => `${k}: ${v}`).join('\n');
-  return `${labels[type]}\n${details}`;
+  const fieldLabels = {
+    direction:'Напрямок', origin:'Місто відправлення', destination:'Місто прибуття',
+    date:'Дата поїздки', passengers:'Кількість пасажирів', name:"Ім’я",
+    phone:'Телефон', comment:'Коментар', from:'Звідки', to:'Куди',
+    parcelType:'Тип посилки', weight:'Вага', experience:'Досвід роботи',
+    country:'Країна', position:'Бажана вакансія'
+  };
+  const details = Object.entries(data)
+    .filter(([key, value]) => value && fieldLabels[key])
+    .map(([key, value]) => `${fieldLabels[key]}: ${value}`)
+    .join('\\n');
+  return `${headings[type]}\\n\\n${details}\\n\\nНадіслано із сайту Wat.Bus`;
 }
-function wireForm(id, type, message){
+function wireForm(id, type){
   const form = document.getElementById(id);
+  if(!form) return;
   form.addEventListener('submit', event => {
     event.preventDefault();
     if(!form.reportValidity()) return;
-    const summary = formSummary(form,type);
-    try { navigator.clipboard?.writeText(summary); } catch(e) {}
-    showToast(message);
-    form.reset();
-    if(type === 'booking') setBookingRoute('ua-pl');
+    const message = formSummary(form, type);
+    const telegramUrl = `https://t.me/wat_bus?text=${encodeURIComponent(message)}`;
+    const telegramWindow = window.open(telegramUrl, '_blank', 'noopener,noreferrer');
+    if(!telegramWindow) window.location.assign(telegramUrl);
+    showToast('Відкриваємо Telegram із заповненою заявкою. Перевірте текст і натисніть «Надіслати» у чаті Wat.Bus.');
   });
 }
-wireForm('bookingForm','booking','Дякуємо! Форма працює в демонстраційному режимі: підключення надсилання заявок менеджеру ще не налаштовано.');
-wireForm('parcelForm','parcel','Дякуємо! Заявка підготовлена. Для реального надсилання потрібно підключити канал приймання заявок.');
-wireForm('jobForm','job','Дякуємо! Анкета заповнена в демо-режимі. Серверне надсилання ще не підключене.');
+wireForm('bookingForm','booking');
+wireForm('parcelForm','parcel');
+wireForm('jobForm','job');
 
 // Give nav the active section as the user scrolls.
 const sections = $$('main section[id], main section[aria-labelledby]');
