@@ -48,10 +48,24 @@ if (reduceMotion || !('IntersectionObserver' in window)) {
   $$('.reveal').forEach(el => revealObserver.observe(el));
 }
 
-// Start the cinematic hero only when it is visible and the device allows motion/data use.
+// Responsive hero footage: load exactly one encode for the current screen.
 const hero = $('.hero');
 const heroVideo = $('.hero-video');
 const saveData = Boolean(navigator.connection && navigator.connection.saveData);
+const isSmallScreen = window.matchMedia('(max-width: 760px)');
+const configureVideoSource = video => {
+  if (!video) return false;
+  const source = isSmallScreen.matches ? video.dataset.mobileSrc : video.dataset.desktopSrc;
+  if (!source) return false;
+  if (video.dataset.activeSource !== source) {
+    video.dataset.activeSource = source;
+    video.src = source;
+    video.load();
+  }
+  return true;
+};
+
+// Start the cinematic hero only while visible, and always retain the static poster as a fallback.
 let heroInView = true;
 if (hero && heroVideo) {
   const useStaticHero = () => {
@@ -61,10 +75,18 @@ if (hero && heroVideo) {
   };
   const startHeroVideo = () => {
     if (reduceMotion || saveData || document.hidden || !heroInView) return;
-    heroVideo.play().then(() => {
-      hero.classList.remove('video-static');
-      heroVideo.classList.add('is-playing');
-    }).catch(useStaticHero);
+    try {
+      configureVideoSource(heroVideo);
+      const playback = heroVideo.play();
+      if (playback && typeof playback.then === 'function') {
+        playback.then(() => {
+          hero.classList.remove('video-static');
+          heroVideo.classList.add('is-playing');
+        }).catch(useStaticHero);
+      }
+    } catch (_) {
+      useStaticHero();
+    }
   };
   if (reduceMotion || saveData) {
     useStaticHero();
@@ -78,65 +100,19 @@ if (hero && heroVideo) {
   } else {
     startHeroVideo();
   }
+  if (typeof isSmallScreen.addEventListener === 'function') {
+    isSmallScreen.addEventListener('change', () => {
+      heroVideo.pause();
+      heroVideo.dataset.activeSource = '';
+      if (heroInView) startHeroVideo();
+    });
+  }
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) heroVideo.pause();
     else if (heroInView) startHeroVideo();
   });
 }
 
-
-
-// Cinematic pointer lighting and subtle 3D cards (desktop only; no work on touch devices).
-const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reduceMotion;
-if (canHover && hero) {
-  let heroPointerFrame = 0;
-  let heroPointerX = 68;
-  let heroPointerY = 42;
-  hero.addEventListener('pointermove', event => {
-    const rect = hero.getBoundingClientRect();
-    heroPointerX = ((event.clientX - rect.left) / Math.max(rect.width, 1)) * 100;
-    heroPointerY = ((event.clientY - rect.top) / Math.max(rect.height, 1)) * 100;
-    if (heroPointerFrame) return;
-    heroPointerFrame = requestAnimationFrame(() => {
-      hero.style.setProperty('--spot-x', `${heroPointerX}%`);
-      hero.style.setProperty('--spot-y', `${heroPointerY}%`);
-      heroPointerFrame = 0;
-    });
-  }, {passive:true});
-  hero.addEventListener('pointerleave', () => {
-    hero.style.setProperty('--spot-x', '68%');
-    hero.style.setProperty('--spot-y', '42%');
-  }, {passive:true});
-
-  $('.service-card').forEach(card => {
-    let cardFrame = 0;
-    let nextX = 50;
-    let nextY = 50;
-    card.addEventListener('pointermove', event => {
-      const rect = card.getBoundingClientRect();
-      nextX = Math.max(0, Math.min(100, ((event.clientX - rect.left) / Math.max(rect.width, 1)) * 100));
-      nextY = Math.max(0, Math.min(100, ((event.clientY - rect.top) / Math.max(rect.height, 1)) * 100));
-      if (cardFrame) return;
-      cardFrame = requestAnimationFrame(() => {
-        const tiltX = (nextX - 50) / 50 * 3.2;
-        const tiltY = (50 - nextY) / 50 * 3.2;
-        card.style.setProperty('--shine-x', `${nextX}%`);
-        card.style.setProperty('--shine-y', `${nextY}%`);
-        card.style.setProperty('--tilt-x', `${tiltX}deg`);
-        card.style.setProperty('--tilt-y', `${tiltY}deg`);
-        card.classList.add('is-tilting');
-        cardFrame = 0;
-      });
-    }, {passive:true});
-    card.addEventListener('pointerleave', () => {
-      card.classList.remove('is-tilting');
-      card.style.removeProperty('--tilt-x');
-      card.style.removeProperty('--tilt-y');
-      card.style.setProperty('--shine-x', '50%');
-      card.style.setProperty('--shine-y', '50%');
-    }, {passive:true});
-  });
-}
 
 // Route detail tabs — text is grounded in the supplied Wat.Bus materials.
 const routeData = {
@@ -265,53 +241,39 @@ if ('IntersectionObserver' in window) {
 
 
  
-// WAT.BUS cinematic video intro: reuse responsive hero footage and skip repeat intros per tab.
+// WAT.BUS preloader: short presentation only; page access never depends on video playback.
 (() => {
   const screen = document.getElementById('sitePreloader');
   if (!screen) return;
-  let forceIntro = false;
-  try {
-    forceIntro = new URLSearchParams(window.location.search).has('intro');
-    if (sessionStorage.getItem('watbus-intro-seen') === '1' && !forceIntro) {
-      screen.remove();
-      document.documentElement.classList.remove('js');
-      return;
-    }
-    sessionStorage.setItem('watbus-intro-seen', '1');
-  } catch (_) {}
   const video = document.getElementById('preloaderVideo');
   const message = document.getElementById('preloaderMessage');
-  const started = performance.now();
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const minimum = reduced ? 320 : 2000;
-  const maximumWait = reduced ? 350 : 2600;
-  let mediaReady = !video;
-  let maxWaitReached = false;
-  let exitStarted = false;
-  const finish = () => {
-    if (exitStarted || (!mediaReady && !maxWaitReached)) return;
-    const remaining = Math.max(0, minimum - (performance.now() - started));
-    exitStarted = true;
+  const started = performance.now();
+  let videoReady = false;
+  let finished = false;
+
+  const finish = (usePoster = false) => {
+    if (finished) return;
+    finished = true;
+    if (usePoster) screen.classList.add('poster-only');
+    const minimum = reduced ? 240 : 1550;
+    const delay = Math.max(0, minimum - (performance.now() - started));
     window.setTimeout(() => {
       screen.classList.add('is-leaving');
-      screen.setAttribute('aria-hidden','true');
+      screen.setAttribute('aria-hidden', 'true');
       window.setTimeout(() => {
-        if (video) video.pause();
+        try { if (video) video.pause(); } catch (_) {}
         screen.remove();
         document.documentElement.classList.remove('js');
-      }, reduced ? 240 : 900);
-    }, remaining);
+      }, reduced ? 230 : 780);
+    }, delay);
   };
-  const setReady = () => {
-    mediaReady = true;
-    if (video && !reduced) video.classList.add('is-ready');
-    finish();
-  };
+
   if (message) {
     const phases = [
       {at:0,text:'ВАША ДОРОГА — НАША ТУРБОТА'},
-      {at:560,text:'УКРАЇНА  /  ПОЛЬЩА  /  НІМЕЧЧИНА'},
-      {at:1120,text:'WAT.BUS — ПОДОРОЖ ПОЧИНАЄТЬСЯ'}
+      {at:520,text:'УКРАЇНА  /  ПОЛЬЩА  /  НІМЕЧЧИНА'},
+      {at:1080,text:'WAT.BUS — ПОДОРОЖ ПОЧИНАЄТЬСЯ'}
     ];
     let phase = 0;
     const phaseTimer = window.setInterval(() => {
@@ -321,28 +283,44 @@ if ('IntersectionObserver' in window) {
       if (phase === phases.length - 1) window.clearInterval(phaseTimer);
     }, 100);
   }
-  if (reduced) {
+
+  // Hard deadline: by 2.25 s we move on, even on a failed or very slow video request.
+  const hardDeadline = window.setTimeout(() => finish(!videoReady), reduced ? 420 : 2250);
+
+  if (reduced || saveData || !video) {
     screen.classList.add('poster-only');
-    mediaReady = true;
-    finish();
-  } else if (video) {
-    video.addEventListener('loadeddata', setReady, {once:true});
-    video.addEventListener('error', () => {screen.classList.add('poster-only');setReady();}, {once:true});
-    const playAttempt = video.play();
-    if (playAttempt && typeof playAttempt.catch === 'function') {
-      playAttempt.catch(() => {screen.classList.add('poster-only');setReady();});
-    }
-    window.setTimeout(() => {
-      if (!mediaReady) {
+    window.clearTimeout(hardDeadline);
+    finish(true);
+    return;
+  }
+
+  try {
+    const source = isSmallScreen.matches ? video.dataset.mobileSrc : video.dataset.desktopSrc;
+    if (!source) throw new Error('No responsive preloader video source');
+    video.src = source;
+    video.load();
+
+    video.addEventListener('loadeddata', () => {
+      videoReady = true;
+      video.classList.add('is-ready');
+    }, {once:true});
+    video.addEventListener('error', () => {
+      screen.classList.add('poster-only');
+      window.clearTimeout(hardDeadline);
+      finish(true);
+    }, {once:true});
+
+    const playback = video.play();
+    if (playback && typeof playback.catch === 'function') {
+      playback.catch(() => {
         screen.classList.add('poster-only');
-        mediaReady = true;
-        maxWaitReached = true;
-        finish();
-      }
-    }, maximumWait);
-    if (video.readyState >= 2) setReady();
-  } else {
-    mediaReady = true;
-    finish();
+        window.clearTimeout(hardDeadline);
+        finish(true);
+      });
+    }
+  } catch (_) {
+    screen.classList.add('poster-only');
+    window.clearTimeout(hardDeadline);
+    finish(true);
   }
 })();
