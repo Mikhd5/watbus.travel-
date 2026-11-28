@@ -145,67 +145,6 @@ wireForm('jobForm','job');
 
 
 
-// Real geographic basemap: country borders come from OpenStreetMap/CARTO tiles.
-const routeMapElement = $('#routeMap');
-if (routeMapElement && window.L) {
-  const routeMap = L.map(routeMapElement, {
-    center: [51.55, 21.8],
-    zoom: 5,
-    minZoom: 4,
-    maxZoom: 11,
-    zoomControl: false,
-    scrollWheelZoom: false,
-    preferCanvas: true
-  });
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-    subdomains: 'abcd',
-    maxZoom: 19,
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>'
-  }).addTo(routeMap);
-  L.control.zoom({position:'topright'}).addTo(routeMap);
-
-  const destinations = [
-    {name:'Щецин', coords:[53.4285,14.5528]},
-    {name:'Слубіце', coords:[52.3508,14.5607]},
-    {name:'Познань', coords:[52.4064,16.9252]},
-    {name:'Лодзь', coords:[51.7592,19.4550]},
-    {name:'Варшава', coords:[52.2297,21.0122]},
-    {name:'Бидгощ', coords:[53.1235,18.0084]},
-    {name:'Гожув-Велькопольський', coords:[52.7368,15.2288]},
-    {name:'Каліш', coords:[51.7611,18.0910]},
-    {name:'Конін', coords:[52.2230,18.2510]}
-  ];
-  const originCities = [
-    {name:'Луцьк', coords:[50.7472,25.3254]},
-    {name:'Рівне', coords:[50.6199,26.2516]}
-  ];
-  const cityStyle = {
-    radius:5, color:'#fff0bd', weight:1.5,
-    fillColor:'#f2bd42', fillOpacity:1
-  };
-  destinations.forEach(city => {
-    L.circleMarker(city.coords, cityStyle).addTo(routeMap)
-      .bindTooltip(city.name, {permanent:true,direction:'top',offset:[0,-5],className:'watbus-map-label'});
-  });
-  originCities.forEach(city => {
-    L.circleMarker(city.coords, {
-      radius:6,color:'#f6e2aa',weight:2,fillColor:'#f2bd42',fillOpacity:1
-    }).addTo(routeMap)
-      .bindTooltip(city.name, {permanent:true,direction:'top',offset:[0,-6],className:'watbus-map-label watbus-map-origin'});
-  });
-
-  // This is an indicative corridor, not a road-navigation route.
-  const corridor = [
-    [50.7472,25.3254],[51.2465,22.5684],[52.2297,21.0122]
-  ];
-  L.polyline(corridor, {
-    color:'#f2bd42',weight:2.5,opacity:.9,dashArray:'3 9',lineCap:'round'
-  }).addTo(routeMap);
-  const fit = () => routeMap.invalidateSize({pan:false});
-  requestAnimationFrame(() => requestAnimationFrame(fit));
-  window.addEventListener('resize', fit, {passive:true});
-}
-
 // Give nav the active section as the user scrolls.
 const sections = $$('main section[id], main section[aria-labelledby]');
 const navLinks = $$('#mainNav a');
