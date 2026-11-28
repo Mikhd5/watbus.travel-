@@ -269,3 +269,7 @@ body{overflow-x:clip}
 .route-map-art .city.major circle{filter:url(#mapGlow)}
 .route-map-art .city text{font:600 12px Manrope,Arial,sans-serif;fill:#edf3f7;paint-order:stroke;stroke:#102638;stroke-width:3px;stroke-linejoin:round}
 @media(max-width:580px){.route-map-art{margin:8px 0 10px;border-radius:13px}.route-map-art .country-label{font-size:15px;letter-spacing:2px}.route-map-art .city text{font-size:11px}}
+
+
+/* Smooth mobile transition between the hero video and services section. */
+.hero-curve{left:-5%;width:110%;transform:none;z-index:4;pointer-events:none}
