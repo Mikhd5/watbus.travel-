@@ -1165,3 +1165,35 @@ body.menu-open {
 .site-preloader.preloader-cinema:not(.poster-only) .preloader-cinema-video.is-ready {
   opacity: 1;
 }
+
+
+/* Candidate form heading contrast and finished WhatsApp mark. */
+.job-form h3 {
+  color: #ffffff !important;
+  font-weight: 800;
+  line-height: 1.18;
+  text-shadow: 0 1px 0 rgba(0,0,0,.12);
+}
+.job-form > p {
+  color: #b8c6d1 !important;
+}
+.whatsapp-float {
+  width: 62px;
+  height: 62px;
+  background: #20b866;
+  color: #fff;
+}
+.whatsapp-float svg {
+  display: block;
+  width: 35px;
+  height: 35px;
+  overflow: visible;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (max-width: 580px) {
+  .whatsapp-float { width: 58px; height: 58px; }
+  .whatsapp-float svg { width: 33px; height: 33px; }
+}
