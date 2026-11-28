@@ -263,40 +263,86 @@ if ('IntersectionObserver' in window) {
 
 
 
-// WAT.BUS cinematic preloader — short editorial intro, independent of video loading.
+
+ 
+// WAT.BUS cinematic video intro: reuse responsive hero footage and skip repeat intros per tab.
 (() => {
   const screen = document.getElementById('sitePreloader');
   if (!screen) return;
+  let forceIntro = false;
+  try {
+    forceIntro = new URLSearchParams(window.location.search).has('intro');
+    if (sessionStorage.getItem('watbus-intro-seen') === '1' && !forceIntro) {
+      screen.remove();
+      document.documentElement.classList.remove('js');
+      return;
+    }
+    sessionStorage.setItem('watbus-intro-seen', '1');
+  } catch (_) {}
+  const video = document.getElementById('preloaderVideo');
   const message = document.getElementById('preloaderMessage');
-  const startedAt = performance.now();
+  const started = performance.now();
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const stages = [
-    {at:0,text:'ГОТУЄМО ВАШУ ПОДОРОЖ'},
-    {at:430,text:'УКРАЇНА  /  ПОЛЬЩА  /  НІМЕЧЧИНА'},
-    {at:880,text:'WAT.BUS — ВАША ДОРОГА ПОЧИНАЄТЬСЯ ТУТ'}
-  ];
-  let stageIndex = 0;
-  const stageTimer = window.setInterval(() => {
-    const elapsed = performance.now() - startedAt;
-    while (stageIndex + 1 < stages.length && elapsed >= stages[stageIndex + 1].at) stageIndex++;
-    if (message) message.textContent = stages[stageIndex].text;
-    if (stageIndex === stages.length - 1) window.clearInterval(stageTimer);
-  }, 80);
-  const minDuration = reduced ? 260 : 1420;
+  const minimum = reduced ? 320 : 1750;
+  const maximumWait = reduced ? 350 : 2600;
+  let mediaReady = !video;
+  let maxWaitReached = false;
+  let exitStarted = false;
   const finish = () => {
-    const delay = Math.max(0, minDuration - (performance.now() - startedAt));
+    if (exitStarted || (!mediaReady && !maxWaitReached)) return;
+    const remaining = Math.max(0, minimum - (performance.now() - started));
+    exitStarted = true;
     window.setTimeout(() => {
       screen.classList.add('is-leaving');
       screen.setAttribute('aria-hidden','true');
       window.setTimeout(() => {
+        if (video) video.pause();
         screen.remove();
         document.documentElement.classList.remove('js');
-      }, reduced ? 230 : 900);
-    }, delay);
+      }, reduced ? 240 : 900);
+    }, remaining);
   };
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', finish, {once:true});
+  const setReady = () => {
+    mediaReady = true;
+    if (video && !reduced) video.classList.add('is-ready');
+    finish();
+  };
+  if (message) {
+    const phases = [
+      {at:0,text:'ВАША ДОРОГА — НАША ТУРБОТА'},
+      {at:560,text:'УКРАЇНА  /  ПОЛЬЩА  /  НІМЕЧЧИНА'},
+      {at:1120,text:'WAT.BUS — ПОДОРОЖ ПОЧИНАЄТЬСЯ'}
+    ];
+    let phase = 0;
+    const phaseTimer = window.setInterval(() => {
+      const elapsed = performance.now() - started;
+      while (phase + 1 < phases.length && elapsed >= phases[phase + 1].at) phase++;
+      message.textContent = phases[phase].text;
+      if (phase === phases.length - 1) window.clearInterval(phaseTimer);
+    }, 100);
+  }
+  if (reduced) {
+    screen.classList.add('poster-only');
+    mediaReady = true;
+    finish();
+  } else if (video) {
+    video.addEventListener('loadeddata', setReady, {once:true});
+    video.addEventListener('error', () => {screen.classList.add('poster-only');setReady();}, {once:true});
+    const playAttempt = video.play();
+    if (playAttempt && typeof playAttempt.catch === 'function') {
+      playAttempt.catch(() => {screen.classList.add('poster-only');setReady();});
+    }
+    window.setTimeout(() => {
+      if (!mediaReady) {
+        screen.classList.add('poster-only');
+        mediaReady = true;
+        maxWaitReached = true;
+        finish();
+      }
+    }, maximumWait);
+    if (video.readyState >= 2) setReady();
   } else {
+    mediaReady = true;
     finish();
   }
 })();
