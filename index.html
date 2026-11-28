@@ -242,7 +242,7 @@
             <label class="field"><span>Дата поїздки</span><input type="date" name="date" id="travelDate" required></label>
             <label class="field"><span>Кількість пасажирів</span><select name="passengers" required><option value="1">1 пасажир</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
             <label class="field field-wide"><span>Ваше ім’я</span><input name="name" autocomplete="name" placeholder="Як до вас звертатися?" required></label>
-            <label class="field field-wide"><span>Номер телефону</span><input type="tel" name="phone" autocomplete="tel" placeholder="+380 __ ___ __ __" required></label>
+            <label class="field field-wide"><span>Номер телефону</span><input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+380 __ ___ __ __" required></label>
             <label class="field field-wide"><span>Коментар (необов’язково)</span><textarea name="comment" rows="2" placeholder="Багаж, діти, побажання щодо адреси…"></textarea></label>
           </div>
           <button type="submit" class="btn btn-gold btn-submit">Надіслати заявку <span>→</span></button>
@@ -265,7 +265,7 @@
           <div class="parcel-form-intro"><span class="micro-label">ЗАМОВИТИ ДОСТАВКУ</span><h3>Розкажіть про посилку</h3><p>Залиште коротку заявку, щоб узгодити маршрут та умови передачі.</p></div>
           <form id="parcelForm" class="inline-form">
             <label class="field"><span>Ім’я</span><input name="name" placeholder="Ваше ім’я" required></label>
-            <label class="field"><span>Телефон</span><input name="phone" type="tel" placeholder="+380…" required></label>
+            <label class="field"><span>Телефон</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+380…" required></label>
             <label class="field"><span>Звідки</span><select name="from" required><option value="">Місто відправлення</option><option>Україна</option><option>Польща</option><option>Німеччина</option></select></label>
             <label class="field"><span>Куди</span><select name="to" required><option value="">Країна отримання</option><option>Україна</option><option>Польща</option><option>Німеччина</option></select></label>
             <label class="field field-wide"><span>Що передаєте?</span><input name="parcel" placeholder="Коротко опишіть посилку та її розмір"></label>
@@ -291,7 +291,7 @@
             </div>
             <p class="jobs-disclaimer">Це приклади професій, які зустрічалися в публікаціях Wat.Bus. Актуальність вакансій, оплату та умови необхідно уточнювати.</p>
           </div>
-          <form class="job-form reveal delay-1" id="jobForm"><span class="micro-label">АНКЕТА КАНДИДАТА</span><h3>Розкажіть про себе</h3><p>Залиште контакти — обговоримо ваші побажання.</p><label class="field"><span>Ваше ім’я</span><input name="name" placeholder="Ім’я та прізвище" required></label><label class="field"><span>Телефон</span><input name="phone" type="tel" placeholder="+380…" required></label><label class="field"><span>Яка робота цікавить?</span><select name="role" required><option value="">Оберіть напрямок</option><option>Склад / логістика</option><option>Комплектування замовлень</option><option>Будівництво</option><option>Інше</option></select></label><label class="field"><span>Додаткова інформація</span><textarea name="details" rows="3" placeholder="Досвід, місто, побажання…"></textarea></label><button class="btn btn-gold btn-submit" type="submit">Надіслати анкету <span>→</span></button><p class="form-note form-note-dark">Анкета відкриється у WhatsApp. Щоб менеджер її отримав, натисніть «Надіслати».</p></form>
+          <form class="job-form reveal delay-1" id="jobForm"><span class="micro-label">АНКЕТА КАНДИДАТА</span><h3>Розкажіть про себе</h3><p>Залиште контакти — обговоримо ваші побажання.</p><label class="field"><span>Ваше ім’я</span><input name="name" placeholder="Ім’я та прізвище" required></label><label class="field"><span>Телефон</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+380…" required></label><label class="field"><span>Яка робота цікавить?</span><select name="role" required><option value="">Оберіть напрямок</option><option>Склад / логістика</option><option>Комплектування замовлень</option><option>Будівництво</option><option>Інше</option></select></label><label class="field"><span>Додаткова інформація</span><textarea name="details" rows="3" placeholder="Досвід, місто, побажання…"></textarea></label><button class="btn btn-gold btn-submit" type="submit">Надіслати анкету <span>→</span></button><p class="form-note form-note-dark">Анкета відкриється у WhatsApp. Щоб менеджер її отримав, натисніть «Надіслати».</p></form>
         </div>
       </div>
     </section>
