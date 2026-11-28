@@ -367,3 +367,8 @@ body{overflow-x:clip}
  .value-large:after{width:72%;height:55%;right:-8%;top:4%;opacity:.58}
  .routes{background-position:center,right 2% top 12%;background-size:cover,100% auto}
 }
+
+/* Hero video starts cleanly without a still-image dissolve. */
+.hero-video{opacity:1;transform:none;transition:none;background:#071522}
+@media(max-width:860px){.hero-video{opacity:1;transform:none}}
+@media(max-width:580px){.hero-video{opacity:1;transform:none}}
