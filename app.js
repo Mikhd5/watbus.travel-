@@ -84,6 +84,60 @@ if (hero && heroVideo) {
   });
 }
 
+
+
+// Cinematic pointer lighting and subtle 3D cards (desktop only; no work on touch devices).
+const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reduceMotion;
+if (canHover && hero) {
+  let heroPointerFrame = 0;
+  let heroPointerX = 68;
+  let heroPointerY = 42;
+  hero.addEventListener('pointermove', event => {
+    const rect = hero.getBoundingClientRect();
+    heroPointerX = ((event.clientX - rect.left) / Math.max(rect.width, 1)) * 100;
+    heroPointerY = ((event.clientY - rect.top) / Math.max(rect.height, 1)) * 100;
+    if (heroPointerFrame) return;
+    heroPointerFrame = requestAnimationFrame(() => {
+      hero.style.setProperty('--spot-x', `${heroPointerX}%`);
+      hero.style.setProperty('--spot-y', `${heroPointerY}%`);
+      heroPointerFrame = 0;
+    });
+  }, {passive:true});
+  hero.addEventListener('pointerleave', () => {
+    hero.style.setProperty('--spot-x', '68%');
+    hero.style.setProperty('--spot-y', '42%');
+  }, {passive:true});
+
+  $('.service-card').forEach(card => {
+    let cardFrame = 0;
+    let nextX = 50;
+    let nextY = 50;
+    card.addEventListener('pointermove', event => {
+      const rect = card.getBoundingClientRect();
+      nextX = Math.max(0, Math.min(100, ((event.clientX - rect.left) / Math.max(rect.width, 1)) * 100));
+      nextY = Math.max(0, Math.min(100, ((event.clientY - rect.top) / Math.max(rect.height, 1)) * 100));
+      if (cardFrame) return;
+      cardFrame = requestAnimationFrame(() => {
+        const tiltX = (nextX - 50) / 50 * 3.2;
+        const tiltY = (50 - nextY) / 50 * 3.2;
+        card.style.setProperty('--shine-x', `${nextX}%`);
+        card.style.setProperty('--shine-y', `${nextY}%`);
+        card.style.setProperty('--tilt-x', `${tiltX}deg`);
+        card.style.setProperty('--tilt-y', `${tiltY}deg`);
+        card.classList.add('is-tilting');
+        cardFrame = 0;
+      });
+    }, {passive:true});
+    card.addEventListener('pointerleave', () => {
+      card.classList.remove('is-tilting');
+      card.style.removeProperty('--tilt-x');
+      card.style.removeProperty('--tilt-y');
+      card.style.setProperty('--shine-x', '50%');
+      card.style.setProperty('--shine-y', '50%');
+    }, {passive:true});
+  });
+}
+
 // Route detail tabs — text is grounded in the supplied Wat.Bus materials.
 const routeData = {
   'ua-pl': {
