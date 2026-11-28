@@ -261,17 +261,11 @@ body{overflow-x:clip}
 }
 
 
-/* Real map tiles: accurate national borders, restrained Wat.Bus styling. */
-.route-map{display:block;width:100%;height:350px;margin:10px 0 12px;border-radius:16px;overflow:hidden;background:#102638}
-.route-map.leaflet-container{font-family:Manrope,Arial,sans-serif;isolation:isolate}
-.route-map .leaflet-tile{filter:saturate(.78) brightness(.92)}
-.route-map .leaflet-control-zoom{border:1px solid rgba(255,255,255,.2)!important;border-radius:12px!important;overflow:hidden;box-shadow:0 5px 18px rgba(0,0,0,.22)!important}
-.route-map .leaflet-control-zoom a{background:#102638!important;color:#f4f7fa!important;border:0!important;width:30px!important;height:30px!important;line-height:30px!important}
-.route-map .leaflet-control-zoom a:hover{background:#1d3a50!important}
-.route-map .leaflet-control-attribution{background:rgba(5,17,28,.78)!important;color:#9cabb7!important;font-size:8px!important}
-.route-map .leaflet-control-attribution a{color:#e6bd63!important}
-.route-map .watbus-map-label{background:rgba(7,21,34,.88);border:1px solid rgba(242,189,66,.48);border-radius:5px;color:#f4f7fa;box-shadow:0 2px 9px rgba(0,0,0,.22);font:600 10px Manrope,Arial,sans-serif;padding:3px 6px}
-.route-map .watbus-map-label:before{display:none}
-.route-map .watbus-map-origin{background:#f2bd42;color:#142131;border-color:#fff0bd;font-weight:800}
-.legend-line{display:inline-block;width:16px;height:2px;background:#b8d5e8;border-radius:2px;margin-right:5px;vertical-align:middle}
-@media(max-width:580px){.route-map{height:310px;margin:8px 0 10px;border-radius:12px}.route-map .watbus-map-label{font-size:9px;padding:2px 4px}}
+
+/* Static vector silhouette — no map tiles, API, keys or external map service. */
+.route-map-art{display:block;width:100%;height:auto;max-height:390px;margin:12px 0 14px;border-radius:18px;overflow:hidden}
+.route-map-art .country-label{font:800 17px Manrope,Arial,sans-serif;letter-spacing:3px;fill:#dce6ed;opacity:.82}
+.route-map-art .city circle{fill:#f2bd42;stroke:#fff0bd;stroke-width:1.8}
+.route-map-art .city.major circle{filter:url(#mapGlow)}
+.route-map-art .city text{font:600 12px Manrope,Arial,sans-serif;fill:#edf3f7;paint-order:stroke;stroke:#102638;stroke-width:3px;stroke-linejoin:round}
+@media(max-width:580px){.route-map-art{margin:8px 0 10px;border-radius:13px}.route-map-art .country-label{font-size:15px;letter-spacing:2px}.route-map-art .city text{font-size:11px}}
