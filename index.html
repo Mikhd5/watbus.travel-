@@ -24,35 +24,37 @@
 </head>
 <body>
   <div class="site-preloader preloader-cinema" id="sitePreloader" role="status" aria-live="polite" aria-label="Завантаження Wat.Bus">
-    <div class="preloader-cinema-photo" aria-hidden="true"></div>
+    <video class="preloader-cinema-video" id="preloaderVideo" autoplay muted playsinline webkit-playsinline preload="auto" poster="./hero-van.webp" aria-hidden="true">
+      <source src="./watbus-hero-desktop.mp4" type="video/mp4" media="(min-width:761px)">
+      <source src="./watbus-hero-mobile.mp4" type="video/mp4" media="(max-width:760px)">
+      <source src="./watbus-hero-background-final.mp4" type="video/mp4">
+    </video>
+    <div class="preloader-cinema-overlay" aria-hidden="true"></div>
     <div class="preloader-cinema-grain" aria-hidden="true"></div>
-    <div class="preloader-cinema-vignette" aria-hidden="true"></div>
-    <div class="preloader-cinema-flare" aria-hidden="true"></div>
-
+    <div class="preloader-cinema-light" aria-hidden="true"></div>
+    <div class="preloader-cinema-letterbox preloader-cinema-letterbox-top" aria-hidden="true"></div>
+    <div class="preloader-cinema-letterbox preloader-cinema-letterbox-bottom" aria-hidden="true"></div>
     <header class="preloader-cinema-header">
       <img class="preloader-cinema-logo" src="./Сучасний%20логотип%20Wat.Bus%20із%20золотим%20акцентом.png" alt="Wat.Bus" fetchpriority="high" decoding="async">
-      <div class="preloader-cinema-edition"><span>INTERNATIONAL</span><i></i> ROAD SERVICE</div>
+      <div class="preloader-cinema-edition"><span>INTERNATIONAL</span><i></i> TRAVEL / 2026</div>
     </header>
-
-    <div class="preloader-cinema-copy">
-      <div class="preloader-cinema-overline"><span></span> UKRAINE — POLAND — GERMANY</div>
-      <h1 class="preloader-cinema-title">ЄВРОПА<br><em>БЛИЖЧЕ.</em></h1>
-      <div class="preloader-cinema-tagline">ВАША ДОРОГА — НАША ТУРБОТА</div>
-      <div class="preloader-cinema-meta"><span>WAT.BUS / TRAVEL EXPERIENCE</span><b>01 — 03 <i></i> ROUTE</b></div>
-    </div>
-
-    <aside class="preloader-cinema-route" aria-hidden="true">
-      <div class="preloader-route-stop"><span>01</span><b>UA</b><small>UKRAINE</small></div>
-      <div class="preloader-route-track"><i></i></div>
-      <div class="preloader-route-stop"><span>02</span><b>PL</b><small>POLAND</small></div>
-      <div class="preloader-route-track"><i></i></div>
-      <div class="preloader-route-stop"><span>03</span><b>DE</b><small>GERMANY</small></div>
-    </aside>
-
+    <main class="preloader-cinema-main">
+      <div class="preloader-cinema-index" aria-hidden="true">01 <span>/</span> 03</div>
+      <div class="preloader-cinema-overline"><span></span> МІЖНАРОДНІ ПЕРЕВЕЗЕННЯ</div>
+      <h1 class="preloader-cinema-title">ДО ЄВРОПИ —<br><em>З КОМФОРТОМ.</em></h1>
+      <p class="preloader-cinema-subtitle">Пасажирські поїздки · Посилки · Нові можливості</p>
+      <div class="preloader-cinema-route">
+        <div class="preloader-route-stop"><span>01</span><b>UA</b><small>УКРАЇНА</small></div>
+        <div class="preloader-route-track"><i></i></div>
+        <div class="preloader-route-stop"><span>02</span><b>PL</b><small>ПОЛЬЩА</small></div>
+        <div class="preloader-route-track"><i></i></div>
+        <div class="preloader-route-stop"><span>03</span><b>DE</b><small>НІМЕЧЧИНА</small></div>
+      </div>
+    </main>
     <footer class="preloader-cinema-footer">
-      <div class="preloader-cinema-status"><span class="preloader-cinema-live"></span><span id="preloaderMessage">ГОТУЄМО ВАШУ ПОДОРОЖ</span></div>
+      <div class="preloader-cinema-status"><span class="preloader-cinema-live"></span><span id="preloaderMessage">ВАША ДОРОГА — НАША ТУРБОТА</span></div>
       <div class="preloader-cinema-progress"><span></span></div>
-      <div class="preloader-cinema-footer-note">TRAVEL BEGINS HERE <span>© WAT.BUS</span></div>
+      <div class="preloader-cinema-footer-note">WAT.BUS <span>TRAVEL EXPERIENCE</span></div>
     </footer>
   </div>
   <div class="progress-line" aria-hidden="true"><span id="pageProgress"></span></div>
@@ -80,7 +82,7 @@
   <main>
     <!-- 01 / HERO -->
     <section class="hero section-dark" aria-labelledby="heroTitle">
-      <video class="hero-video" muted loop playsinline webkit-playsinline preload="none" poster="./hero-van.webp" aria-hidden="true"><source src="./watbus-hero-background-final.mp4" type="video/mp4"></video>
+      <video class="hero-video" muted loop playsinline webkit-playsinline preload="none" poster="./hero-van.webp" aria-hidden="true"><source src="./watbus-hero-desktop.mp4" type="video/mp4" media="(min-width:761px)"><source src="./watbus-hero-mobile.mp4" type="video/mp4" media="(max-width:760px)"><source src="./watbus-hero-background-final.mp4" type="video/mp4"></video>
       <div class="hero-shade" aria-hidden="true"></div>
       <div class="hero-content container">
         <div class="hero-copy reveal">
