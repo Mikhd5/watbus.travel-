@@ -372,3 +372,8 @@ body{overflow-x:clip}
 .hero-video{opacity:1;transform:none;transition:none;background:#071522}
 @media(max-width:860px){.hero-video{opacity:1;transform:none}}
 @media(max-width:580px){.hero-video{opacity:1;transform:none}}
+
+/* Route corridors: clear, restrained direction cues. */
+.route-map-art .route-corridors path{stroke:#f5c653;stroke-width:3.2;stroke-dasharray:8 9;stroke-linecap:round;filter:drop-shadow(0 0 3px rgba(242,189,66,.28))}
+.route-map-art #routeArrowHead path{fill:#ffd66e;stroke:#102638;stroke-width:.65;stroke-linejoin:round}
+@media(max-width:580px){.route-map-art .route-corridors path{stroke-width:3.6;stroke-dasharray:7 8}}
