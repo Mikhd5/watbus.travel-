@@ -283,7 +283,7 @@ if ('IntersectionObserver' in window) {
   const message = document.getElementById('preloaderMessage');
   const started = performance.now();
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const minimum = reduced ? 320 : 1750;
+  const minimum = reduced ? 320 : 2000;
   const maximumWait = reduced ? 350 : 2600;
   let mediaReady = !video;
   let maxWaitReached = false;
