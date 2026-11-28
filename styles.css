@@ -453,6 +453,25 @@ body{overflow-x:clip}
 }
 
 
-/* Desktop-only Wat.Bus hero video. Keep the existing still image on tablets and phones. */
-@media(max-width:860px){.hero-video{display:none!important}}
-@media(min-width:861px){.hero-video{display:block;object-fit:cover;object-position:58% 48%;opacity:1;transform:none}}
+/* Wat.Bus hero: use the original video on desktop, tablet and mobile. No still-image fallback. */
+.hero-photo{display:none!important}
+.hero-video{
+  display:block!important;
+  position:absolute;
+  inset:0;
+  z-index:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:58% 48%;
+  opacity:1;
+  transform:none;
+  transition:none;
+  background:#071522;
+}
+@media(max-width:860px){
+  .hero-video{object-position:58% center}
+}
+@media(max-width:580px){
+  .hero-video{object-position:58% center}
+}
