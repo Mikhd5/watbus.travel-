@@ -781,3 +781,21 @@ img,video{max-width:100%}
 .preloader-cinema-light{z-index:4}
 .preloader-cinema-header,.preloader-cinema-footer{z-index:5}
 .preloader-cinema-letterbox{z-index:10}
+
+
+/* Availability and responsive safety: never trap the visitor on the intro. */
+.site-preloader.preloader-cinema{background:#030a10 url('./hero-van.webp') center 55%/cover no-repeat}
+.site-preloader.preloader-cinema.is-leaving{visibility:visible}
+@media(max-width:760px){
+ .preloader-cinema-video{object-position:64% center}
+ .preloader-cinema-overlay{background:linear-gradient(180deg,rgba(2,9,15,.48) 0%,rgba(3,11,18,.22) 30%,rgba(3,11,18,.6) 60%,rgba(2,8,13,.95) 100%)}
+ .preloader-cinema-main{width:auto;max-width:calc(100% - 42px)}
+ .preloader-cinema-route{max-width:100%}
+}
+@media(max-width:390px){
+ .preloader-cinema-title{font-size:clamp(41px,11.7vw,52px);overflow-wrap:anywhere}
+ .preloader-cinema-route{gap:0}
+ .preloader-route-stop{min-width:46px}
+ .preloader-route-track{margin-inline:5px;width:16px}
+ .preloader-cinema-footer{bottom:16px}
+}
