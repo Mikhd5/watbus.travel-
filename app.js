@@ -113,7 +113,7 @@ function formSummary(form, type){
     direction:'Напрямок', origin:'Місто відправлення', destination:'Місто прибуття',
     date:'Дата поїздки', passengers:'Кількість пасажирів', name:"Ім’я",
     phone:'Телефон', comment:'Коментар', from:'Звідки', to:'Куди',
-    parcelType:'Тип посилки', weight:'Вага', experience:'Досвід роботи',
+    parcel:'Тип посилки', role:'Бажана вакансія', details:'Додаткова інформація', experience:'Досвід роботи',
     country:'Країна', position:'Бажана вакансія'
   };
   const details = Object.entries(data)
@@ -130,7 +130,7 @@ function wireForm(id, type){
     if(!form.reportValidity()) return;
     const message = formSummary(form, type);
     const telegramUrl = `https://t.me/wat_bus?text=${encodeURIComponent(message)}`;
-    const telegramWindow = window.open(telegramUrl, '_blank', 'noopener,noreferrer');
+    const telegramWindow = window.open(telegramUrl, '_blank');
     if(!telegramWindow) window.location.assign(telegramUrl);
     showToast('Відкриваємо Telegram із заповненою заявкою. Перевірте текст і натисніть «Надіслати» у чаті Wat.Bus.');
   });
