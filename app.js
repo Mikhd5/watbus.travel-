@@ -58,7 +58,6 @@ if (reduceMotion || !('IntersectionObserver' in window)) {
 // Responsive hero footage: load exactly one encode for the current screen.
 const hero = $('.hero');
 const heroVideo = $('.hero-video');
-const saveData = Boolean(navigator.connection && navigator.connection.saveData);
 const isSmallScreen = window.matchMedia('(max-width: 760px)');
 const configureVideoSource = video => {
   if (!video) return false;
@@ -81,7 +80,7 @@ if (hero && heroVideo) {
     heroVideo.classList.remove('is-playing');
   };
   const startHeroVideo = () => {
-    if (reduceMotion || saveData || document.hidden || !heroInView) return;
+    if (document.hidden || !heroInView) return;
     try {
       configureVideoSource(heroVideo);
       const playback = heroVideo.play();
@@ -95,9 +94,7 @@ if (hero && heroVideo) {
       useStaticHero();
     }
   };
-  if (reduceMotion || saveData) {
-    useStaticHero();
-  } else if ('IntersectionObserver' in window) {
+  if ('IntersectionObserver' in window) {
     const heroObserver = new IntersectionObserver(entries => {
       heroInView = entries.some(entry => entry.isIntersecting);
       if (heroInView) startHeroVideo();
@@ -296,7 +293,7 @@ if ('IntersectionObserver' in window) {
   // Hard deadline: by 2.25 s we move on, even on a failed or very slow video request.
   const hardDeadline = window.setTimeout(() => finish(!videoReady), 2350);
 
-  if (reduced || saveData || !video) {
+  if (!video) {
     screen.classList.add('poster-only');
     window.clearTimeout(hardDeadline);
     finish(true);
