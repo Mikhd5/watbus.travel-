@@ -312,3 +312,44 @@ body{overflow-x:clip}
   .photo-caption{left:16px;bottom:14px}
   .photo-caption b{font-size:12px}
 }
+
+/* Parcel section — cinematic editorial treatment, responsive 16:9 visual. */
+.parcel-hero{grid-template-columns:1fr;gap:28px;padding-bottom:54px}
+.parcel-copy{max-width:850px;padding:0}
+.parcel-copy h2{max-width:760px;font-size:clamp(42px,5.2vw,66px);line-height:1.02;letter-spacing:-.045em}
+.parcel-copy p{max-width:650px;font-size:15px;line-height:1.7;margin:18px 0 20px}
+.parcel-countries{gap:0;margin:20px 0 22px}
+.parcel-countries span{background:transparent;border:0;border-radius:0;padding:4px 10px 4px 0;font-size:13px}
+.parcel-countries b{padding:0 12px;color:#c18e25;font-size:15px}
+.parcel-benefits{display:flex;flex-wrap:wrap;gap:10px 26px;font-size:12px}
+.parcel-benefits span{gap:8px}
+.parcel-benefits i{font-size:17px}
+.parcel-image{height:auto;aspect-ratio:16/7;min-height:260px;border-radius:28px 76px 28px 28px;background:#102233;isolation:isolate}
+.parcel-image:after{display:none}
+.parcel-image img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 54%;z-index:-2}
+.parcel-image-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,18,30,.78) 0%,rgba(5,18,30,.48) 35%,rgba(5,18,30,.04) 75%),linear-gradient(0deg,rgba(5,18,30,.48),transparent 48%);z-index:-1}
+.parcel-image-caption{position:absolute;left:clamp(22px,4vw,48px);bottom:clamp(22px,4vw,42px);display:flex;flex-direction:column;gap:8px;color:#fff;max-width:440px}
+.parcel-image-caption span{font-size:9px;letter-spacing:.2em;font-weight:800;color:var(--gold)}
+.parcel-image-caption b{font-size:clamp(22px,3vw,38px);line-height:1.08;letter-spacing:-.03em}
+.parcel-image-caption small{font-size:12px;color:rgba(255,255,255,.78);letter-spacing:.04em}
+.parcel-image-mark{position:absolute;right:28px;top:28px;width:44px;height:44px;border:1px solid rgba(255,255,255,.55);border-radius:50%;display:grid;place-items:center;color:#fff;font-size:21px;background:rgba(5,18,30,.22);backdrop-filter:blur(8px)}
+@media(max-width:860px){.parcel-hero{grid-template-columns:1fr;gap:22px}.parcel-image{aspect-ratio:16/8;min-height:230px}}
+@media(max-width:580px){
+ .parcel-hero{gap:18px;padding-bottom:34px}
+ .parcel-copy h2{font-size:clamp(36px,10vw,44px);line-height:1.04;max-width:100%}
+ .parcel-copy p{font-size:12px;line-height:1.6;margin:13px 0 16px}
+ .parcel-countries{gap:0;margin:15px 0 17px;flex-wrap:nowrap}
+ .parcel-countries span{font-size:10px;padding:4px 5px 4px 0;white-space:nowrap}
+ .parcel-countries b{font-size:12px;padding:0 5px}
+ .parcel-benefits{display:grid;grid-template-columns:1fr;gap:9px;font-size:10px}
+ .parcel-benefits span{gap:9px}
+ .parcel-benefits i{font-size:17px;min-width:20px}
+ .parcel-image{aspect-ratio:4/3;min-height:245px;border-radius:24px 54px 24px 24px}
+ .parcel-image img{object-position:58% center}
+ .parcel-image-shade{background:linear-gradient(90deg,rgba(5,18,30,.66),rgba(5,18,30,.12) 88%),linear-gradient(0deg,rgba(5,18,30,.52),transparent 60%)}
+ .parcel-image-caption{left:20px;bottom:20px;gap:6px;max-width:82%}
+ .parcel-image-caption span{font-size:8px;letter-spacing:.16em}
+ .parcel-image-caption b{font-size:25px}
+ .parcel-image-caption small{font-size:10px}
+ .parcel-image-mark{right:17px;top:17px;width:36px;height:36px;font-size:18px}
+}
