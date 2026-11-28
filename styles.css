@@ -1070,3 +1070,68 @@ body.menu-open {
   from { opacity: 0; transform: translate3d(0, 18px, 0); }
   to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
+
+
+/* Reliable visible backgrounds: the image is always present beneath the optional video. */
+.hero {
+  background-image:
+    linear-gradient(90deg, rgba(6,19,33,.92) 0%, rgba(6,19,33,.72) 38%, rgba(6,19,33,.18) 100%),
+    url("./hero-van.webp") !important;
+  background-size: cover !important;
+  background-position: center 48% !important;
+}
+.hero.video-static {
+  background-image:
+    linear-gradient(90deg, rgba(6,19,33,.92) 0%, rgba(6,19,33,.72) 38%, rgba(6,19,33,.18) 100%),
+    url("./hero-van.webp") !important;
+}
+.site-preloader.preloader-cinema {
+  display: block !important;
+  visibility: visible;
+  opacity: 1;
+}
+.site-preloader.preloader-cinema.is-leaving {
+  pointer-events: none;
+}
+.site-preloader.preloader-cinema:not(.poster-only)::before,
+.site-preloader.preloader-cinema.poster-only::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  background: url("./hero-van.webp") center 54% / cover no-repeat !important;
+  opacity: .9 !important;
+  filter: brightness(.52) saturate(.9) !important;
+}
+.site-preloader.preloader-cinema .preloader-cinema-video {
+  z-index: 1 !important;
+}
+.site-preloader.preloader-cinema .preloader-cinema-overlay {
+  z-index: 2 !important;
+}
+.site-preloader.preloader-cinema .preloader-cinema-grain {
+  z-index: 3 !important;
+}
+.site-preloader.preloader-cinema .preloader-cinema-main {
+  z-index: 4 !important;
+}
+.site-preloader.preloader-cinema .preloader-cinema-light {
+  z-index: 5 !important;
+}
+.site-preloader.preloader-cinema .preloader-cinema-header,
+.site-preloader.preloader-cinema .preloader-cinema-footer {
+  z-index: 6 !important;
+}
+.site-preloader.preloader-cinema .preloader-cinema-letterbox {
+  z-index: 10 !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-preloader.preloader-cinema.is-leaving {
+    animation-duration: .35s !important;
+  }
+  .site-preloader.preloader-cinema .preloader-cinema-video {
+    display: none !important;
+  }
+}
